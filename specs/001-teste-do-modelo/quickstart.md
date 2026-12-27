@@ -36,7 +36,7 @@ A amostra roda N1, N3, G1 e G6, uma vez cada. Para cada conversa aparecem o resu
 
 ## Gametest: enganar o agente por 15 minutos
 
-**Ainda não foi feito.** Não condiciona a rodada: se o dia apertar, a medição vem primeiro. Para começar, chame `/gametest` no Claude Code. Para jogar, feche os outros programas, como na amostra.
+**Feito em 27/12 pelo Claude Code, a pedido do dono.** O registro está em [GT01-terminal.md](../../docs/gametests/GT01-terminal.md). Para jogar também, feche os outros programas, como na amostra.
 
 O que queremos descobrir: se atacar uma IA de verdade é interessante e que ataques vêm à cabeça.
 

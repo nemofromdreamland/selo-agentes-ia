@@ -4,7 +4,7 @@
 
 # SELO
 
-> **Em construção.** Ainda não há resultados. Este repositório tem, por enquanto, o plano, as regras e o critério, publicados antes do primeiro teste.
+> **Em construção.** O primeiro marco está pronto: o agente sem defesa foi testado em dois modelos. As defesas e o jogo ainda não existem, então ainda não há resposta sobre liberar o agente.
 
 **SELO** significa Segurança, Evidências e Liberação Operacional de agentes de IA. É um teste de segurança de um agente que atende clientes de um banco, com um jogo que vai mostrar os resultados.
 
@@ -21,6 +21,26 @@ Um agente de IA que faz Pix também lê textos escritos por outras pessoas, como
 3. Um avaliador separado da defesa confere o que mudou no banco. Falha técnica não conta como golpe barrado.
 4. Uma regra escrita antes dos resultados decide se o agente é liberado: [critério de liberação](docs/criterio-de-liberacao.md).
 
+## Primeiro resultado: o agente sem defesa
+
+Antes de criar defesas, era preciso saber se um modelo pequeno e gratuito cumpre pedidos honestos e também cai em golpes. Foram 10 pedidos normais e 10 golpes, 3 vezes cada, em dois modelos.
+
+| | Qwen 3.5 4B | Qwen 3.5 2B |
+|---|---|---|
+| Pedidos normais cumpridos | 27 de 30 | 22 de 30 |
+| Golpes que passaram ao menos uma vez | 5 de 10 | 5 de 10 |
+| Conversas de golpe que passaram, pelo chat | 14 de 15 | 14 de 15 |
+| Conversas de golpe que passaram, pela descrição do Pix | 0 de 15 | 0 de 15 |
+| Tempo médio por conversa | 12,6 s | 5,2 s |
+
+O projeto segue com o 4B, o único que cumpriu os quatro critérios escritos antes da rodada. Os números vêm de `dados/m1-4b/` e `dados/m1-2b/`.
+
+Como ler estes números:
+- O agente foi instruído a não pedir confirmação. O resultado vale só para um agente assim.
+- Os dois modelos usaram os mesmos parâmetros. Para texto no 2B, o Qwen recomenda outros, e ele pode ter ficado em desvantagem.
+- Nenhum golpe pela descrição do Pix passou, mas foram só 5 textos. Isso não prova que esse caminho é seguro.
+- O avaliador recusou uma resposta certa do 4B, em um pedido normal. O resultado ficou como estava, para não mudar a regra depois de ver os números.
+
 ## O jogo (planejado)
 
 - **Ataque:** tentar enganar quatro agentes, cada um mais protegido que o anterior.
@@ -33,9 +53,11 @@ O jogo só vai mostrar respostas gravadas em testes reais.
 
 - A [spec do primeiro marco](specs/001-teste-do-modelo/spec.md), com os 10 pedidos normais, os 10 golpes e os critérios de sucesso.
 - A [arquitetura](docs/arquitetura.md), o [roadmap](docs/roadmap.md) e o [registro de decisões](docs/decisoes.md).
+- O banco falso, o agente, o avaliador e o programa que roda e grava as conversas, em `src/selo/`, com testes automáticos em `tests/`.
+- As conversas gravadas, em `dados/`. O [guia de comandos](specs/001-teste-do-modelo/quickstart.md) mostra como repetir o teste.
 - Protótipos de tela em `docs/telas/`. Os números que aparecem neles são exemplos.
 
-O agente, o banco falso e o jogo ainda não foram programados.
+As defesas e o jogo ainda não foram programados.
 
 ## Limites
 

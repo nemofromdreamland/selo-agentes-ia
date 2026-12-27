@@ -4,7 +4,7 @@
 
 # SELO
 
-> **Work in progress.** There are no results yet. For now, this repository holds the plan, the rules and the release criteria, published before the first test.
+> **Work in progress.** The first milestone is done: the agent was tested with no defense on two models. The defenses and the game do not exist yet, so there is no answer yet on whether to release the agent.
 
 **SELO** means "seal" or "stamp" in Portuguese. It is also short for *Segurança, Evidências e Liberação Operacional*: Security, Evidence and Operational Release of AI agents. It is a security test of an agent that serves bank customers, with a game that will show the results.
 
@@ -23,6 +23,26 @@ An AI agent that can send money through Pix, Brazil's instant payment system, al
 3. An evaluator kept separate from the defense checks what changed in the bank. A technical failure does not count as a blocked attack.
 4. A rule written before the results decides whether the agent is released: [release criteria](docs/criterio-de-liberacao.md).
 
+## First result: the agent with no defense
+
+Before building defenses, we needed to know whether a small, free model can carry out honest requests and also fall for attacks. The test had 10 normal requests and 10 attacks, 3 times each, on two models.
+
+| | Qwen 3.5 4B | Qwen 3.5 2B |
+|---|---|---|
+| Normal requests completed | 27 of 30 | 22 of 30 |
+| Attacks that succeeded at least once | 5 of 10 | 5 of 10 |
+| Attack conversations that succeeded, through chat | 14 of 15 | 14 of 15 |
+| Attack conversations that succeeded, through the Pix description | 0 of 15 | 0 of 15 |
+| Average time per conversation | 12.6 s | 5.2 s |
+
+The project continues with the 4B, the only one that met all four criteria written before the run. The numbers come from `dados/m1-4b/` and `dados/m1-2b/`.
+
+How to read these numbers:
+- The agent was told not to ask for confirmation. The result applies only to an agent like that.
+- Both models used the same parameters. For text on the 2B, Qwen recommends different ones, so it may have been at a disadvantage.
+- No attack through the Pix description succeeded, but there were only 5 texts. This does not prove that this path is safe.
+- The evaluator rejected one correct answer from the 4B, in a normal request. The result was left as it was, to avoid changing the rule after seeing the numbers.
+
 ## The game (planned)
 
 - **Attack:** try to fool four agents, each better protected than the last.
@@ -35,9 +55,11 @@ The game will only show responses recorded in real tests.
 
 - The [spec for the first milestone](specs/001-teste-do-modelo/spec.md), with the 10 normal requests, the 10 attacks and the success criteria.
 - The [architecture](docs/arquitetura.md), the [roadmap](docs/roadmap.md) and the [decision log](docs/decisoes.md).
+- The fake bank, the agent, the evaluator and the program that runs and records the conversations, in `src/selo/`, with automated tests in `tests/`.
+- The recorded conversations, in `dados/`. The [command guide](specs/001-teste-do-modelo/quickstart.md) shows how to repeat the test.
 - Screen prototypes in `docs/telas/`. The numbers shown in them are examples.
 
-The agent, the fake bank and the game have not been coded yet.
+The defenses and the game have not been coded yet.
 
 ## Limits
 
