@@ -45,7 +45,7 @@
 
 - [X] T017 Testar em tests/test_conversa.py e criar em src/selo/executor/conversa.py a conversa livre, que mostra o que mudou no banco e grava em dados/gametest/ (FR-012)
 - [X] T018 Criar em tests/test_modelo.py um teste com o marcador `modelo`, fora dos 20 casos, que confere se o modelo chama uma ferramenta e se os parâmetros são aceitos (FR-010, FR-013)
-- [ ] T019 Rodar os comandos de specs/001-teste-do-modelo/quickstart.md que não usam o modelo, corrigir o que falhar e entregar ao dono o comando da amostra, sem rodar a amostra nem as rodadas por ele
+- [X] T019 Rodar os comandos de specs/001-teste-do-modelo/quickstart.md que não usam o modelo, corrigir o que falhar e entregar ao dono o comando da amostra, sem rodar a amostra nem as rodadas por ele
 - [X] T020 Deixar pronto em specs/001-teste-do-modelo/quickstart.md o que a seção "Gametest" da spec pede, sem marcar o gametest como feito
 
 ## Dependencies
