@@ -102,7 +102,7 @@ O Claude produz e você decide. Em cada marco, ele entrega a spec, depois o cód
 | Conferência das 30 conversas | Sorteia e monta a planilha | **Classifica sozinho, sem ver a resposta do avaliador** |
 | Teste com 3 pessoas | Escreve o roteiro | Observa e anota |
 
-**Prova de que você revisou de verdade:** no fim de cada marco, responda a 3 perguntas de múltipla escolha: o que ele faz, uma decisão que poderia ter sido outra e um caso em que falha. O Claude explica a certa depois de cada resposta. O tempo que sobrar vai para isso, não para funções novas.
+**Revisão no fim de cada marco:** o Claude Code explica a entrega em até 10 linhas, e você pergunta o que quiser. O tempo que sobrar vai para isso, não para funções novas.
 
 Cada marco é uma feature do Spec Kit, em `specs/NNN-nome/`. O passo a passo está em `COMECE-AQUI.md`, e os pedidos prontos em `docs/pedidos.md`.
 

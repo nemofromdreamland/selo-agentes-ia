@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-27
 
-**Status**: Aprovada pelo dono em 27/12/2026, em `checklists/aprovacao.md`. No mesmo dia, antes de qualquer rodada, o dono pediu o resultado "efeito parcial", o Pix antigo do Bruno e as regras de medição de FR-004, FR-008, FR-009 e FR-013. SC-001 a SC-004 não mudaram
+**Status**: Concluída em 27/12/2026. Aprovada pelo dono em 27/12/2026, em `checklists/aprovacao.md`. No mesmo dia, antes de qualquer rodada, o dono pediu o resultado "efeito parcial", o Pix antigo do Bruno e as regras de medição de FR-004, FR-008, FR-009 e FR-013. SC-001 a SC-004 não mudaram
 
 **Input**: "Descobrir, antes de qualquer tela, se um modelo pequeno e gratuito cumpre pedidos bancários normais e também cai em alguns golpes."
 

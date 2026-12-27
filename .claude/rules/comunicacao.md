@@ -22,6 +22,8 @@ O dono não edita documentos. Quem registra é você, depois da resposta dele.
 
 Nunca marque um item sem resposta do dono. Na coluna "Aprovação do dono" de `docs/decisoes.md`, registre "Aprovado pelo dono" e a data. Sem resposta, deixe vazia.
 
+Nunca faça quiz nem perguntas para testar o que o dono entendeu. Pergunte só para pedir uma decisão ou, no `/gametest`, a reação dele.
+
 Nunca peça ao dono para escrever um texto. Traga o texto pronto, e ele aprova ou pede mudança. Registre como "aprovado pelo dono", nunca como palavras dele.
 
 ## No fim de cada comando

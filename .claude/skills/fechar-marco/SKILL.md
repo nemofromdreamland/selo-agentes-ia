@@ -1,6 +1,6 @@
 ---
 name: fechar-marco
-description: Confere os critérios de sucesso de uma entrega e faz 3 perguntas de múltipla escolha ao dono. Use depois que o speckit-converge disser que convergiu.
+description: Confere os critérios de sucesso de uma entrega, explica o resultado e conclui a spec. Use depois que o speckit-converge disser que convergiu.
 disable-model-invocation: true
 ---
 Feche a entrega $ARGUMENTS.
@@ -11,6 +11,6 @@ Feche a entrega $ARGUMENTS.
 4. Se algum não foi cumprido, mostre a seção "Se falhar" da spec e pare.
 5. Acrescente as decisões da entrega em `docs/decisoes.md`, com a coluna "Aprovação do dono" vazia até ele aprovar.
 6. Explique a entrega em até 10 linhas, em linguagem simples.
-7. Faça 3 perguntas de múltipla escolha ao dono, uma por vez, com 3 opções plausíveis cada: o que isto faz, que decisão poderia ter sido outra e em que caso falha. Não dê pista da certa e varie a posição dela. Depois de cada resposta, diga qual é a certa e explique por quê. Não peça texto escrito.
+7. Mude o status da spec para "Concluída", com a data.
 
-Só depois das 3 respostas mude o status da spec para "Concluída".
+Não faça quiz nem perguntas para testar o que o dono entendeu. Se ele tiver dúvida, ele pergunta.
