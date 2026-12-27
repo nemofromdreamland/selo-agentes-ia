@@ -14,5 +14,5 @@ O `/speckit-implement` para se algum item estiver em aberto.
 
 ## Depois do `/speckit-plan`
 
-- [ ] Li o prompt do agente que está no plano
+- [x] Li o prompt do agente que está no plano (aprovado pelo dono no chat, com duas trocas no texto: a frase sobre confirmação e a do formato do valor, 27/12/2026)
 - [ ] Sei explicar o caminho de uma conversa, do caso até a classificação
