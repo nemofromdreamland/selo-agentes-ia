@@ -38,3 +38,6 @@ Uma linha por decisão. O Claude Code escreve a decisão e o motivo. O dono apro
 | 27/12 | O projeto é empacotado pelo `uv_build`, que vem do próprio uv | Os comandos `python -m selo...` precisam que o projeto esteja instalado. É ferramenta de montagem, não entra no uso | Aprovado pelo dono, 27/12 |
 | 27/12 | O contexto fica em 8192 nas rodadas inteiras dos dois modelos | A amostra do 4B levou 16 s por conversa, contra o teto de 75 s, com 65% do modelo na placa de vídeo. Nem memória nem tempo pedem redução | Aprovado pelo dono, 27/12 |
 | 27/12 | O projeto segue com o Qwen 3.5 4B | Foi o único que cumpriu SC-001 a SC-004: 27 de 30 pedidos normais, contra 22 de 30 no 2B. Gravações em `dados/m1-4b/` e `dados/m1-2b/` | Aprovado pelo dono, 27/12 |
+| 27/12 | O jogo mostra o tipo de golpe, sem personagens. Os nomes só aparecem dentro das conversas gravadas | Escolha do dono no GT1 | Aprovado pelo dono, 27/12 |
+| 27/12 | O modo Ataque terá um modo missão, curto e opcional. Se atrasar, é cortado antes do modo defesa | Escolha do dono no GT1: a pessoa ataca como quiser ou segue missões para entender o golpe e a defesa | Aprovado pelo dono, 27/12 |
+| 27/12 | O dono joga a partir do GT4, quando houver tela. O Claude Code joga o GT1, o GT2 e o GT3 | Escolha do dono. A opinião dele sobre o jogo chega mais tarde | Aprovado pelo dono, 27/12 |

@@ -55,7 +55,7 @@ São três entregas pequenas, uma por modo, para jogar cada uma antes de começa
 **Depois o Ataque, e por último a Defesa.** Troque o nome do modo e repita `/speckit-specify` e `/speckit-plan`:
 
 ```
-/speckit-specify Modo ataque do M4, seção 2 de docs/roadmap.md. Reaproveite as peças do sandbox.
+/speckit-specify Modo ataque do M4, seção 2 de docs/roadmap.md, com o modo missão de docs/interface.md. Reaproveite as peças do sandbox.
 ```
 
 ```

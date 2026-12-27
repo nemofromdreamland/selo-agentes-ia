@@ -66,6 +66,8 @@ O protótipo jogável é `docs/telas/modos-referencia.html`, que abre em qualque
 - O jogo sorteia uma das 5 gravações daquele golpe. Por isso, repetir pode dar outro resultado.
 - Ela também pode dizer **"nada passa por ele"**. Se for verdade, vence. Se não for, perde e vê quantos golpes ainda passavam. É a decisão real de quem libera um agente.
 - Perder não trava: o próximo agente aparece do mesmo jeito.
+- Quem quiser entender antes de atacar pode seguir o **modo missão**, que é opcional: uma missão curta por caminho de golpe, com as mesmas gravações. Detalhes em `docs/interface.md`.
+- A tela mostra o tipo de golpe, sem personagens.
 
 **Como escolher os quatro agentes, no M3:** o 1º é a fase 1, o 2º é a fase 2 e o 4º é a fase 3, seja qual for o resultado. O 3º é a combinação de regras no prompt com dois controles em que menos golpes passam, mas ainda passa pelo menos um. Em empate, a que atende mais pedidos normais. Se não houver, o jogo fica com três agentes. Fixado antes dos resultados.
 
@@ -216,7 +218,7 @@ A 45 segundos por conversa **(suposição, meça no M1)**, são cerca de 9h30.
 **Tarefas**
 - Seguir `docs/interface.md` e a tela de referência em `docs/telas/`.
 - **01/01, manhã: Sandbox.** É a tela mais simples e mostra todos os dados. Serve para conferir se o arquivo está certo antes de criar regra de jogo.
-- **01/01, tarde: Ataque**, com as quatro entradas que tiverem dados.
+- **01/01, tarde: Ataque**, com as quatro entradas que tiverem dados, e depois o modo missão.
 - **02/01, manhã: Defesa.**
 - **02/01, tarde:** celular, textos e ajustes dos gametests.
 - Publicar no GitHub Pages já em 01/01, mesmo feio.
@@ -289,9 +291,10 @@ Se usar o 9B, rode **todas** as fases nele. Misturar modelos estraga a comparaç
 1. Ferramenta de terceiro.
 2. Documento.
 3. Golpes escritos contra a defesa. Diga nos limites que faltaram.
-4. Modo defesa. O sandbox cobre a decisão de liberar.
-5. Texto de compartilhamento.
-6. Animações e acabamento visual.
+4. Modo missão. O ataque livre continua.
+5. Modo defesa. O sandbox cobre a decisão de liberar.
+6. Texto de compartilhamento.
+7. Animações e acabamento visual.
 
 O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem avalia agentes.
 

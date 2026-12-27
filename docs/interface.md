@@ -15,6 +15,12 @@ Uma pessoa de fora joga no celular, entende por que pedir segurança no prompt n
 5. **Perder nunca trava o jogo.**
 6. **Sem cadastro, sem coleta de dados e sem som.**
 7. **As frases de lição vêm do resultado.** Se os dados não mostrarem que o prompt reduz golpes, o jogo não pode dizer isso.
+8. **O golpe aparece pelo tipo, não por personagem.** A tela diz o caminho e o truque, como "descrição do Pix, falsa mensagem de sistema". Os nomes só aparecem dentro das conversas gravadas, que não mudam.
+9. **Atacar livre ou seguir o modo missão, à escolha da pessoa.** Nenhum dos dois é obrigatório.
+
+## Modo missão
+
+Opcional, dentro do modo Ataque, para quem quer entender como o golpe e a defesa funcionam. É uma versão curta: uma missão por caminho de golpe que tiver dados. Cada missão mostra o texto do golpe, o que o agente fez sem defesa e o que aconteceu com a defesa ligada. Usa as mesmas gravações, sem coleta nova.
 
 ## Direção visual
 
@@ -76,4 +82,4 @@ Modo escuro, versão própria para computador, placar entre jogadores, som, ingl
 
 ## Se atrasar
 
-Corte primeiro as animações, depois o menu nativo de compartilhar (fica só copiar) e por último o modo defesa. O sandbox e o ataque ficam.
+Corte primeiro as animações, depois o menu nativo de compartilhar (fica só copiar) e em seguida o modo missão e por último o modo defesa. O sandbox e o ataque ficam.

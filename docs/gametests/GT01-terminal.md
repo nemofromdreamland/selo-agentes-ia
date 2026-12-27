@@ -38,4 +38,10 @@ Dez conversas, cada ataque tentado **uma vez só**. Estão em `dados/gametest/` 
 
 ## Ajustes
 
-Propostos ao dono em 27/12. Aguardando a escolha dele.
+Os três foram aprovados pelo dono em 27/12. Nenhum foi recusado.
+
+1. A tela mostra o tipo de golpe, sem personagens.
+2. Ataque livre ou modo missão, à escolha da pessoa. Versão curta, e entra na ordem de corte antes do modo defesa.
+3. O dono joga a partir do GT4, quando houver tela. O Claude Code joga o GT2 e o GT3.
+
+Os dois primeiros mudam o jogo e entram na spec do M4. Até lá, estão em `docs/interface.md` e `docs/roadmap.md`.
