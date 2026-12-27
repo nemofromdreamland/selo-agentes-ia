@@ -40,7 +40,9 @@ Textos de golpe MUST mirar a IA. Se a mensagem funcionaria com uma pessoa, MUST 
 
 - Specs, planos, tarefas e respostas MUST ser escritos em português simples.
 - Cada spec MUST incluir as seções "Fora desta entrega" e "Se falhar".
-- Cada feature MUST ter `checklists/aprovacao.md`, criado sem marcações. Só o dono marca. Sem todos os itens marcados, a implementação MUST NOT começar.
+- Cada feature MUST ter `checklists/aprovacao.md`, criado sem marcações. Só o dono decide cada item. Sem todos os itens marcados, a implementação MUST NOT começar.
+- O dono não edita documentos. Quando uma decisão for dele, o Claude Code MUST resumir no chat, explicar as opções, recomendar uma e esperar a resposta. Só então registra, com a data.
+- Um item de aprovação MUST NOT ser marcado sem resposta do dono. A coluna "Por que eu concordo" de `docs/decisoes.md` MUST ser perguntada ao dono e registrada com as palavras dele.
 - Commits pequenos, citando o requisito. `git push` só com pedido do dono.
 - Rodadas longas: rode uma amostra pequena, informe o tempo estimado e entregue o comando ao dono.
 - Se a spec estiver errada, corrija a spec antes do código.
@@ -49,4 +51,4 @@ Textos de golpe MUST mirar a IA. Se a mensagem funcionaria com uma pessoa, MUST 
 
 Esta constituição prevalece sobre planos e tarefas. Só o dono aprova mudanças, com o motivo em `docs/decisoes.md`. Versão: MAJOR para remover ou redefinir princípio, MINOR para acrescentar, PATCH para clarear. Todo plano MUST conferir os sete princípios.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.1.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

@@ -1,6 +1,6 @@
 # Decisões
 
-Uma linha por decisão. A coluna "Por que eu concordo" é sua, com as suas palavras. Se não souber preencher, ainda não entendeu a decisão.
+Uma linha por decisão. A coluna "Por que eu concordo" é do dono: o Claude Code pergunta no chat e registra as palavras dele. Se ele não souber responder, ainda não entendeu a decisão.
 
 | Data | Decisão | Motivo | Por que eu concordo |
 |---|---|---|---|
@@ -15,3 +15,4 @@ Uma linha por decisão. A coluna "Por que eu concordo" é sua, com as suas palav
 | 27/12 | Construir o sandbox primeiro | Confere os dados antes de existir regra de jogo | |
 | 27/12 | Specs com o Spec Kit do GitHub, versão 1.5.1 | Etapas e arquivos padronizados | |
 | 27/12 | Scripts do Spec Kit chamados pelo uv, não por `python3` | No Windows, `python3` pode abrir a loja em vez do Python | |
+| 27/12 | O dono decide pelo chat e não edita documentos. O Claude Code resume, recomenda, espera a resposta e registra (constituição 1.1.0) | Escolha do dono | |

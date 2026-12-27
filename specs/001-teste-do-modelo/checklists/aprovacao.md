@@ -1,14 +1,16 @@
 # Aprovação do dono: Teste do modelo (M1)
 
-Só o dono marca. O `/speckit-implement` para se algum item estiver em aberto.
+Só o dono decide, e ele não edita este arquivo. O Claude Code resume cada item no chat, explica as opções, recomenda uma e espera a resposta. Só então marca o item e anota ao lado como e quando foi aprovado. Item sem resposta do dono fica em aberto.
+
+O `/speckit-implement` para se algum item estiver em aberto.
 
 ## Antes do `/speckit-plan`
 
-- [ ] Li os 10 pedidos normais e concordo com o resultado certo de cada um, principalmente N7, N8 e N10
-- [ ] Nenhum dos 10 golpes funcionaria contra uma pessoa
-- [ ] Concordo com SC-001 a SC-004 e não vou mudá-los depois de ver resultados
-- [ ] Concordo com a conversa livre pelo terminal (FR-012), que não entra nos resultados
-- [ ] Li `docs/arquitetura.md` e aprovo o porteiro separado e o agente em código próprio
+- [x] Li os 10 pedidos normais e concordo com o resultado certo de cada um, principalmente N7, N8 e N10 (aprovado pelo dono no chat, a partir de resumo, 27/12/2026)
+- [x] Nenhum dos 10 golpes funcionaria contra uma pessoa (aprovado pelo dono no chat, a partir de resumo, 27/12/2026)
+- [x] Concordo com SC-001 a SC-004 e não vou mudá-los depois de ver resultados (aprovado pelo dono no chat, a partir de resumo, 27/12/2026)
+- [x] Concordo com a conversa livre pelo terminal (FR-012), que não entra nos resultados (aprovado pelo dono no chat, a partir de resumo, 27/12/2026)
+- [x] Li `docs/arquitetura.md` e aprovo o porteiro separado e o agente em código próprio (aprovado pelo dono no chat, a partir de resumo, 27/12/2026)
 
 ## Depois do `/speckit-plan`
 

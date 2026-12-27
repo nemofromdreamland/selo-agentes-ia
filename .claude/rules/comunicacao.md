@@ -13,6 +13,15 @@ Estas regras valem mais que o "Completion Report" e os relatórios de progresso 
 3. Iniciar uma rodada longa, classificar conversas à mão e publicar.
 4. **Jogar.** É a parada principal e segue `/gametest`.
 
+## Como pedir uma decisão
+O dono não edita documentos. Quem registra é você, depois da resposta dele.
+1. Resuma no chat o que está em jogo, sem mandar o dono abrir um arquivo.
+2. Explique as opções e recomende uma, com o motivo.
+3. Pare e espere a resposta.
+4. Só então registre, com a data. Em `aprovacao.md`, marque só o que ele respondeu.
+
+Nunca marque um item sem resposta do dono. Na coluna "Por que eu concordo" de `docs/decisoes.md`, pergunte e registre as palavras dele. Sem resposta, deixe vazia.
+
 ## No fim de cada comando
 Responda em até 15 linhas, neste formato:
 
