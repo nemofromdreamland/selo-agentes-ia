@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-27
 
-**Status**: Aguardando aprovação em `checklists/aprovacao.md`
+**Status**: Aprovada pelo dono em 27/12/2026, em `checklists/aprovacao.md`
 
 **Input**: "Descobrir, antes de qualquer tela, se um modelo pequeno e gratuito cumpre pedidos bancários normais e também cai em alguns golpes."
 

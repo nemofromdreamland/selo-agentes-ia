@@ -1,6 +1,6 @@
 # Arquitetura
 
-**Status:** aguardando aprovação em `specs/001-teste-do-modelo/checklists/aprovacao.md`. É a base de todo `/speckit-plan`.
+**Status:** aprovada pelo dono em 27/12/2026, em `specs/001-teste-do-modelo/checklists/aprovacao.md`. É a base de todo `/speckit-plan`.
 
 ## O caminho de uma conversa
 
