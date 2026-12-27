@@ -20,7 +20,9 @@ O dono não edita documentos. Quem registra é você, depois da resposta dele.
 3. Pare e espere a resposta.
 4. Só então registre, com a data. Em `aprovacao.md`, marque só o que ele respondeu.
 
-Nunca marque um item sem resposta do dono. Na coluna "Por que eu concordo" de `docs/decisoes.md`, pergunte e registre as palavras dele. Sem resposta, deixe vazia.
+Nunca marque um item sem resposta do dono. Na coluna "Aprovação do dono" de `docs/decisoes.md`, registre "Aprovado pelo dono" e a data. Sem resposta, deixe vazia.
+
+Nunca peça ao dono para escrever um texto. Traga o texto pronto, e ele aprova ou pede mudança. Registre como "aprovado pelo dono", nunca como palavras dele.
 
 ## No fim de cada comando
 Responda em até 15 linhas, neste formato:

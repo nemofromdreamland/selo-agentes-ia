@@ -48,7 +48,7 @@ Abra o Claude Code no VS Code, com esta pasta aberta, e siga na ordem:
 | 4 | `/gametest` | **Jogar.** É aqui que sua opinião muda o projeto |
 | 5 | O comando de amostra e depois o da rodada inteira | Ver se as conversas fazem sentido e deixar rodando |
 | 6 | `/speckit-converge` | Se faltar algo, voltar ao passo 3 |
-| 7 | `/fechar-marco 001` | Responder às 3 perguntas sem olhar |
+| 7 | `/fechar-marco 001` | Responder a 3 perguntas de múltipla escolha |
 
 Se o tempo apertar, faça o passo 5 antes do 4. Não faça os dois ao mesmo tempo, porque disputam a placa de vídeo e estragam a medida de tempo.
 

@@ -94,13 +94,13 @@ O Claude produz e você decide. Em cada marco, ele entrega a spec, depois o cód
 |---|---|---|
 | Specs, código, testes, telas e README | Faz tudo | Aprova ou devolve |
 | Golpes e pedidos normais | Escreve | Corta os artificiais e os que enganariam uma pessoa |
-| Regras C1 a C4 | Propõe, com um exemplo do que cada uma barra e do que atrapalha | Aprova uma a uma e anota o motivo em uma linha |
+| Regras C1 a C4 | Propõe, com um exemplo do que cada uma barra e do que atrapalha | Aprova uma a uma. O Claude traz o motivo pronto e registra |
 | Golpes novos congelados | Escreve em uma conversa separada, sem ver a defesa | Congela antes de a defesa começar |
 | Rodar no notebook ou no Kaggle | Prepara o comando e lê os resultados | Liga a máquina e a conta |
 | Conferência das 30 conversas | Sorteia e monta a planilha | **Classifica sozinho, sem ver a resposta do avaliador** |
 | Teste com 3 pessoas | Escreve o roteiro | Observa e anota |
 
-**Prova de que você revisou de verdade:** no fim de cada marco, explique em voz alta, sem olhar, o que ele faz, uma decisão que poderia ter sido outra e um caso em que falha. Se travar, o marco não está pronto. O tempo que sobrar vai para isso, não para funções novas.
+**Prova de que você revisou de verdade:** no fim de cada marco, responda a 3 perguntas de múltipla escolha: o que ele faz, uma decisão que poderia ter sido outra e um caso em que falha. O Claude explica a certa depois de cada resposta. O tempo que sobrar vai para isso, não para funções novas.
 
 Cada marco é uma feature do Spec Kit, em `specs/NNN-nome/`. O passo a passo está em `COMECE-AQUI.md`, e os pedidos prontos em `docs/pedidos.md`.
 
@@ -172,7 +172,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 **Objetivo:** medir quanto a defesa protege e quanto ela atrapalha.
 
 **Tarefas**
-- Aprovar uma a uma as regras C1 a C4 propostas pelo Claude e anotar o motivo.
+- Aprovar uma a uma as regras C1 a C4 propostas pelo Claude, com o motivo já escrito por ele.
 - Testar a camada sem IA: supor que o modelo já foi dominado e mandar ações maliciosas direto a ela.
 - Escrever 8 golpes depois de conhecer a defesa, tentando furá-la.
 - Rodar a coleta final durante a noite.

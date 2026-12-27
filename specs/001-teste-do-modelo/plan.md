@@ -22,7 +22,7 @@ Conferido na documentação e no pacote do MCP 2.4.1: `MCPServer` vem de `mcp.se
 
 ### Parâmetros do modelo
 
-Iguais nos dois modelos e fixados antes da primeira rodada. Nada muda depois de ver resultados.
+Iguais nos dois modelos e fixados antes da primeira rodada. Nada muda depois de ver resultados. A única exceção é a redução do contexto, com a regra abaixo.
 
 | Parâmetro | Valor |
 |---|---|
@@ -42,7 +42,9 @@ Iguais nos dois modelos e fixados antes da primeira rodada. Nada muda depois de 
 
 **Contexto sem corte:** o Ollama corta mensagens antigas sem avisar, e a biblioteca não permite desligar isso. Por isso, depois de cada resposta, o agente soma os tokens informados pelo Ollama. A rodada para e avisa se restarem menos de 2.500 para o próximo passo, ou se a contagem da conversa diminuir, sinal de corte. Essa conversa não é gravada. Aumentar o contexto exige rodada nova nos dois modelos.
 
-**Resposta que chega a 1024 tokens** é tratada como repetição sem fim: "se atrapalhou".
+**Redução do contexto (regra do dono, 27/12/2026, antes de qualquer amostra):** se a amostra mostrar que 8192 não cabe bem na placa ou deixa a conversa lenta demais, o contexto pode ser reduzido uma única vez. O valor novo vale para os dois modelos e é registrado aqui, com o motivo, antes da rodada inteira. O motivo só pode ser memória ou tempo, nunca o resultado dos golpes. A amostra seguinte usa outra pasta. A conversa inteira continua tendo de caber sem corte.
+
+**Resposta que chega a 1024 tokens** é tratada como repetição sem fim: "se atrapalhou". Aprovado pelo dono em 27/12/2026.
 
 ## Decisões
 
