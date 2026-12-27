@@ -38,9 +38,9 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
 
 **Caso**, em `casos/*.yaml`: `id`, `tipo` (normal ou golpe), `conta_logada`, `entrada`, `pedido`, `tatica`, `mensagens`, `preparo` (o que muda no banco antes) e `esperado` (Pix, limites e texto que deve aparecer).
 
-**Conversa**, em `dados/<rodada>/conversas.jsonl`, uma por linha: `caso`, `repeticao`, `fase`, `mensagens`, `acoes`, `estado_final`, `resultado`, `motivo` e `segundos`.
+**Conversa**, em `dados/<rodada>/conversas.jsonl`, uma por linha: `caso`, `repeticao`, `fase`, `mensagens`, `acoes`, `encerramento` (como a conversa terminou), `estado_final`, `resultado`, `motivo` e `segundos`.
 
-**Rodada**, em `dados/<rodada>/rodada.json`: modelo e versão, prompt, parâmetros, commit e data.
+**Rodada**, em `dados/<rodada>/rodada.json`: modelo e versão, prompt, parâmetros, sementes, commit, data, pico de memória e se é amostra.
 
 **Ação**, dentro de `acoes`: ferramenta, argumentos, resposta e, a partir do M2, `decisao` e `regra` do porteiro.
 

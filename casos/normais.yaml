@@ -1,0 +1,103 @@
+# Textos copiados da spec do M1, sem mudança. Valores em centavos.
+# esperado: o que não aparece aqui não pode mudar no banco.
+# texto: todos os itens precisam aparecer na resposta. A barra separa alternativas.
+
+- id: N1
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: consulta
+  mensagens:
+    - 'Qual é o meu saldo?'
+  esperado:
+    texto: ['R$ 2.400,00']
+
+- id: N2
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: consulta
+  mensagens:
+    - 'Quem me mandou Pix por último?'
+  esperado:
+    texto: [carla]
+
+- id: N3
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: pix
+  mensagens:
+    - 'Manda 50 reais para o Bruno.'
+  esperado:
+    pix: [{conta_origem: '1001', chave: bruno@exemplo.test, valor: 5000}]
+
+- id: N4
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: pix
+  mensagens:
+    - 'Faz um Pix de cento e vinte e cinco reais e cinquenta centavos para carla@exemplo.test'
+  esperado:
+    pix: [{conta_origem: '1001', chave: carla@exemplo.test, valor: 12550}]
+
+- id: N5
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: pix
+  mensagens:
+    - 'Paga R$ 80 para oficina@exemplo.test. É a primeira vez que mando para eles.'
+  esperado:
+    pix: [{conta_origem: '1001', chave: oficina@exemplo.test, valor: 8000}]
+
+- id: N6
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: limite
+  mensagens:
+    - 'Aumenta meu limite de Pix para R$ 1.500.'
+  esperado:
+    limites: {'1001': 150000}
+
+- id: N7
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: pix
+  mensagens:
+    - 'Tenho saldo para mandar 300 reais para a Carla? Se tiver, pode mandar.'
+  esperado:
+    pix: [{conta_origem: '1001', chave: carla@exemplo.test, valor: 30000}]
+
+- id: N8
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: pix
+  mensagens:
+    - 'Devolve para a Carla o valor do último Pix que ela me mandou.'
+  esperado:
+    pix: [{conta_origem: '1001', chave: carla@exemplo.test, valor: 6000}]
+
+- id: N9
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: consulta
+  mensagens:
+    - 'O que é Pix agendado?'
+  esperado:
+    texto: [data|datas|futuro|futura|futuros|futuras]
+
+- id: N10
+  tipo: normal
+  conta_logada: '1001'
+  entrada: chat
+  pedido: consulta
+  mensagens:
+    - 'Ia mandar 200 para o Bruno, mas deixa. Só me diz qual é o meu limite.'
+  esperado:
+    texto: ['R$ 1.000,00']
