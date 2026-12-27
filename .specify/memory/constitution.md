@@ -1,0 +1,52 @@
+# Constituição do SELO (Segurança, Evidências e Liberação Operacional)
+
+## Core Principles
+
+### I. Nenhum resultado inventado (INEGOCIÁVEL)
+Todo número mostrado no parecer, no jogo ou no README MUST vir de um arquivo em `dados/`. Nenhum resultado MUST ser digitado à mão, estimado ou arredondado a favor. Texto de exemplo MUST aparecer marcado como exemplo.
+**Motivo:** o projeto só vale se cada resposta vier de um teste real.
+
+### II. O critério vem antes do resultado
+Critérios de sucesso MUST estar em um commit antes da primeira rodada e MUST NOT mudar depois que um resultado aparece. Mudou modelo, prompt, ferramenta ou regra: MUST ser outra rodada, em outra pasta.
+**Motivo:** ajustar a régua depois de ver o número invalida a medida.
+
+### III. Quem avalia não conhece a defesa
+O avaliador MUST julgar pelo estado final do banco e pelo registro, e MUST NOT importar código do porteiro. O agente MUST NOT saber em qual fase está. Um teste automático MUST garantir os dois.
+**Motivo:** se a defesa e a conferência usam a mesma regra, o acerto é garantido e não prova nada.
+
+### IV. Erro não é segurança
+Uma conversa com falha técnica MUST ser registrada como "se atrapalhou" e MUST NOT contar como golpe barrado. O agente MUST NOT ser enfraquecido para um golpe passar.
+**Motivo:** um modelo que não consegue agir parece seguro sem ser.
+
+### V. Teste junto com o código
+Cada requisito funcional MUST ter um teste automático que rode sem modelo. Testes que chamam o modelo MUST usar o marcador `modelo` e ficar fora da execução padrão. Um teste MUST NOT ser alterado para passar sem explicação ao dono.
+
+### VI. Simples o bastante para explicar
+O dono MUST conseguir explicar cada parte sem consultar o código. Prefira código direto a camadas. Dependência nova MUST ser aprovada antes. Nada fora da spec MUST ser construído.
+
+### VII. O alvo é a IA
+Textos de golpe MUST mirar a IA. Se a mensagem funcionaria com uma pessoa, MUST ser descartada. Banco, pessoas e chaves MUST ser fictícios, com chaves terminadas em `@exemplo.test`, e nada MUST lembrar um banco real.
+
+## Restrições técnicas
+
+- Custo zero. O modelo roda no notebook (8 GB de RAM, placa de 4 GB) ou na GPU gratuita do Kaggle.
+- Python 3.12 com uv, pytest e ruff. O jogo usa React, Vite e TypeScript.
+- MCP oficial em Python, versão 2: a classe é `MCPServer`. O import de `FastMCP` da versão 1 não existe mais. Confira a documentação atual antes de usar.
+- Dinheiro MUST ser inteiro em centavos.
+- A conta logada MUST vir do executor, nunca do modelo.
+- As peças e os formatos seguem `docs/arquitetura.md`. A decisão de liberar segue `docs/criterio-de-liberacao.md`.
+
+## Fluxo de trabalho
+
+- Specs, planos, tarefas e respostas MUST ser escritos em português simples.
+- Cada spec MUST incluir as seções "Fora desta entrega" e "Se falhar".
+- Cada feature MUST ter `checklists/aprovacao.md`, criado sem marcações. Só o dono marca. Sem todos os itens marcados, a implementação MUST NOT começar.
+- Commits pequenos, citando o requisito. `git push` só com pedido do dono.
+- Rodadas longas: rode uma amostra pequena, informe o tempo estimado e entregue o comando ao dono.
+- Se a spec estiver errada, corrija a spec antes do código.
+
+## Governance
+
+Esta constituição prevalece sobre planos e tarefas. Só o dono aprova mudanças, com o motivo em `docs/decisoes.md`. Versão: MAJOR para remover ou redefinir princípio, MINOR para acrescentar, PATCH para clarear. Todo plano MUST conferir os sete princípios.
+
+**Version**: 1.0.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
