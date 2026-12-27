@@ -33,6 +33,9 @@ Responda em até 15 linhas, neste formato:
 
 **Falta você:** uma ação só, ou "nada".
 
+## Idiomas
+`README.md` (português) e `README.en.md` (inglês) têm o mesmo conteúdo. Toda mudança em um entra no outro no mesmo commit. Os demais documentos ficam só em português.
+
 ## Documentos do Spec Kit
 - `plan.md`: até uma página, mais o prompt do agente quando a entrega tiver um. As decisões técnicas ficam nele.
 - Não crie `research.md`, `data-model.md` nem `contracts/`. Os formatos já estão em `docs/arquitetura.md`. Se um deles for indispensável, explique o motivo no plano.

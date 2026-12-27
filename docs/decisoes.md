@@ -16,3 +16,6 @@ Uma linha por decisão. A coluna "Por que eu concordo" é do dono: o Claude Code
 | 27/12 | Specs com o Spec Kit do GitHub, versão 1.5.1 | Etapas e arquivos padronizados | |
 | 27/12 | Scripts do Spec Kit chamados pelo uv, não por `python3` | No Windows, `python3` pode abrir a loja em vez do Python | |
 | 27/12 | O dono decide pelo chat e não edita documentos. O Claude Code resume, recomenda, espera a resposta e registra (constituição 1.1.0) | Escolha do dono | |
+| 27/12 | Repositório público desde o início, com README em português e inglês | O histórico mostra que o critério veio antes do resultado | |
+| 27/12 | Licença MIT | Qualquer pessoa pode examinar, repetir e reaproveitar o teste, mantendo o aviso de autoria | |
+| 27/12 | Os 2 primeiros commits foram refeitos antes de publicar, com o e-mail noreply do GitHub e sem trechos pessoais do roadmap. Datas, critérios e casos não mudaram | Privacidade do dono. Ainda não havia resultados | |

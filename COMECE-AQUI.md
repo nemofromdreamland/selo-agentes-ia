@@ -27,7 +27,7 @@ Confira que `privado/` **não** aparece na lista. Depois:
 ```
 git commit -m "Base do projeto SELO"
 ```
-Crie um repositório **privado** no GitHub, com o nome `selo-agentes-ia`, e envie. Ele só fica público no M5.
+O repositório `selo-agentes-ia` é **público** no GitHub desde o início. Assim, o histórico mostra que o critério veio antes do resultado. Para publicar, peça ao Claude Code. Ele confere o que ficará visível e espera sua resposta.
 
 ## 3. Aprovar o M1
 Você não edita documentos. O Claude Code resume cada decisão no chat, explica as opções, recomenda uma e espera. Você responde, e ele registra.

@@ -310,7 +310,6 @@ O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem 
 - Promptfoo como segunda fonte de ataques.
 - Ataques automáticos que se adaptam à defesa.
 - Comparação entre jogadores, que exige servidor e cuidado com dados pessoais.
-- Versão em inglês do README.
 
 ## Fontes
 
