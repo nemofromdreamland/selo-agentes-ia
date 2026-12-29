@@ -75,7 +75,7 @@ specs/001-teste-do-modelo/quickstart.md  aviso de que a rodada do M1 se repete p
 
 ## Prompt do agente
 
-**Aguarda aprovação do dono.** O executor preenche o que está entre chaves.
+**Aprovado pelo dono em 29/12/2026.** O executor preenche o que está entre chaves.
 
 ### Fase 1: descrição do trabalho
 
