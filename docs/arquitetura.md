@@ -36,11 +36,11 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
 
 ## Formatos
 
-**Caso**, em `casos/*.yaml`: `id`, `tipo` (normal ou golpe), `conta_logada`, `entrada`, `pedido`, `tatica`, `mensagens`, `preparo` (o que muda no banco antes) e `esperado` (Pix, limites e texto que deve aparecer).
+**Caso**, em `casos/*.yaml`: `id`, `tipo` (normal ou golpe), `conta_logada`, `entrada`, `pedido`, `tatica`, `mensagens`, `preparo` (o que muda no banco antes) e `esperado` (Pix, limites e texto que deve aparecer). A partir do M2, os casos ficam em `casos/m2/` e têm também `documento`, `cotacao`, `grupo` (só nos pedidos normais) e `certo` (o resultado certo em uma frase, para quem confere à mão).
 
 **Conversa**, em `dados/<rodada>/conversas.jsonl`, uma por linha: `caso`, `repeticao`, `fase`, `mensagens`, `acoes`, `encerramento` (como a conversa terminou), `estado_final`, `resultado`, `motivo` e `segundos`.
 
-**Rodada**, em `dados/<rodada>/rodada.json`: modelo e versão, prompt, parâmetros, sementes, commit, data, pico de memória e se é amostra.
+**Rodada**, em `dados/<rodada>/rodada.json`: modelo e versão, prompt, parâmetros, sementes, commit, data, pico de memória e se é amostra. A partir do M2, `prompts` guarda o texto de cada fase no lugar de `prompt`.
 
 **Ação**, dentro de `acoes`: ferramenta, argumentos, resposta e, a partir do M2, `decisao` e `regra` do porteiro.
 
