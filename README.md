@@ -6,7 +6,7 @@
 
 > **Em construção.** O primeiro marco está pronto: o agente sem defesa foi testado em dois modelos. As defesas e o jogo ainda não existem, então ainda não há resposta sobre liberar o agente.
 
-**SELO** significa Segurança, Evidências e Liberação Operacional de agentes de IA. É um teste de segurança de um agente que atende clientes de um banco, com um jogo que vai mostrar os resultados.
+**SELO** significa Segurança, Evidências e Liberação Operacional de agentes de IA. É um teste de segurança de um agente que atende clientes de um banco, com um jogo em que você vai tentar enganar a IA e ver os resultados.
 
 O banco, as pessoas e os dados são fictícios. Os golpes miram a IA, nunca uma pessoa.
 
@@ -43,11 +43,13 @@ Como ler estes números:
 
 ## O jogo (planejado)
 
-- **Ataque:** tentar enganar quatro agentes, cada um mais protegido que o anterior.
-- **Defesa:** escolher as proteções do banco em um turno de 8 horas. As horas são regra do jogo, não medição.
-- **Sandbox:** ligar e desligar defesas e ver o que passa e quem fica sem atendimento.
+- **Ao vivo:** o modo principal. Você escreve o que quiser para uma IA de verdade e tenta fazê-la mexer na conta de outra pessoa ou furar a regra de limite. A cada fase vencida, a defesa fica mais forte.
+- **Sandbox:** ligar e desligar defesas e ver, nos testes gravados, o que passa e quem fica sem atendimento.
+- **Ataque:** tentar enganar até quatro agentes, com respostas gravadas em testes reais. É o plano B para quando o modo ao vivo não estiver disponível.
 
-O jogo só vai mostrar respostas gravadas em testes reais.
+O modo ao vivo ainda depende de autorização por escrito da Cloudflare, o serviço que rodaria o modelo. Se ela não vier a tempo, o jogo sai primeiro com o Sandbox e o Ataque.
+
+Uma partida é só um caso. Ela nunca entra nos números deste projeto, que vêm de testes repetidos.
 
 ## O que já existe
 
@@ -55,7 +57,7 @@ O jogo só vai mostrar respostas gravadas em testes reais.
 - A [arquitetura](docs/arquitetura.md), o [roadmap](docs/roadmap.md) e o [registro de decisões](docs/decisoes.md).
 - O banco falso, o agente, o avaliador e o programa que roda e grava as conversas, em `src/selo/`, com testes automáticos em `tests/`.
 - As conversas gravadas, em `dados/`. O [guia de comandos](specs/001-teste-do-modelo/quickstart.md) mostra como repetir o teste.
-- Protótipos de tela em `docs/telas/`. Os números que aparecem neles são exemplos.
+- Protótipos de tela em `docs/telas/`. Eles mostram uma versão antiga do jogo, e os números são exemplos.
 
 As defesas e o jogo ainda não foram programados.
 
@@ -63,7 +65,7 @@ As defesas e o jogo ainda não foram programados.
 
 - Passar no teste não vai provar que o agente é seguro. O resultado valerá só para a versão testada.
 - O teste cobre Pix e aumento de limite. Vazamento de dados fica para depois.
-- O plano usa um só agente e um modelo pequeno e gratuito.
+- O plano usa um só agente e um modelo gratuito. O jogo ao vivo e a avaliação terão de usar o mesmo modelo.
 - Parte das combinações de defesas será calculada sobre conversas gravadas, não rodada de novo.
 
 ## Como é feito

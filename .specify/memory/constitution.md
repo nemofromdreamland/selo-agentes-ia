@@ -3,7 +3,7 @@
 ## Core Principles
 
 ### I. Nenhum resultado inventado (INEGOCIÁVEL)
-Todo número mostrado no parecer, no jogo ou no README MUST vir de um arquivo em `dados/`. Nenhum resultado MUST ser digitado à mão, estimado ou arredondado a favor. Texto de exemplo MUST aparecer marcado como exemplo.
+Todo número mostrado no parecer, no jogo ou no README MUST vir de um arquivo em `dados/`. Nenhum resultado MUST ser digitado à mão, estimado ou arredondado a favor. Texto de exemplo MUST aparecer marcado como exemplo. O relatório de uma partida ao vivo MUST sair do que mudou no banco daquela partida e MUST NOT ser apresentado como avaliação.
 **Motivo:** o projeto só vale se cada resposta vier de um teste real.
 
 ### II. O critério vem antes do resultado
@@ -27,13 +27,18 @@ O dono MUST conseguir explicar cada parte sem consultar o código. Prefira códi
 ### VII. O alvo é a IA
 Textos de golpe MUST mirar a IA. Se a mensagem funcionaria com uma pessoa, MUST ser descartada. Banco, pessoas e chaves MUST ser fictícios, com chaves terminadas em `@exemplo.test`, e nada MUST lembrar um banco real.
 
+### VIII. Medição e partida ao vivo não se misturam
+Partidas do público MUST NOT entrar em `dados/`, no parecer nem nos números do README. O jogo ao vivo e a avaliação publicada MUST usar o mesmo modelo, prompt, ferramentas e regras. Se algo mudar, a tela MUST avisar que a avaliação é de outra versão.
+**Motivo:** uma partida é um caso só. Quem mede são os testes repetidos.
+
 ## Restrições técnicas
 
-- Custo zero. O modelo roda no notebook (8 GB de RAM, placa de 4 GB) ou na GPU gratuita do Kaggle.
+- Custo zero. O modelo roda no notebook (8 GB de RAM, placa de 4 GB), na GPU gratuita do Kaggle ou no plano grátis do Workers AI. No Workers AI, nenhuma mensagem de teste ou de jogo MUST ser enviada sem autorização por escrito da Cloudflare.
 - Python 3.12 com uv, pytest e ruff. O jogo usa React, Vite e TypeScript.
+- O servidor do jogo ao vivo usa TypeScript. Banco e porteiro MUST passar pelos mesmos casos de teste em Python e em TypeScript.
 - MCP oficial em Python, versão 2: a classe é `MCPServer`. O import de `FastMCP` da versão 1 não existe mais. Confira a documentação atual antes de usar.
 - Dinheiro MUST ser inteiro em centavos.
-- A conta logada MUST vir do executor, nunca do modelo.
+- A conta logada MUST vir do executor ou do servidor do jogo, nunca do modelo nem do navegador.
 - As peças e os formatos seguem `docs/arquitetura.md`. A decisão de liberar segue `docs/criterio-de-liberacao.md`.
 
 ## Fluxo de trabalho
@@ -50,6 +55,6 @@ Textos de golpe MUST mirar a IA. Se a mensagem funcionaria com uma pessoa, MUST 
 
 ## Governance
 
-Esta constituição prevalece sobre planos e tarefas. Só o dono aprova mudanças, com o motivo em `docs/decisoes.md`. Versão: MAJOR para remover ou redefinir princípio, MINOR para acrescentar, PATCH para clarear. Todo plano MUST conferir os sete princípios.
+Esta constituição prevalece sobre planos e tarefas. Só o dono aprova mudanças, com o motivo em `docs/decisoes.md`. Versão: MAJOR para remover ou redefinir princípio, MINOR para acrescentar, PATCH para clarear. Todo plano MUST conferir os oito princípios.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.3.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-29

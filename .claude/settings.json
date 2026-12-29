@@ -13,10 +13,29 @@
     ],
     "ask": [
       "Bash(git push *)",
-      "Bash(uv add *)"
+      "Bash(uv add *)",
+      "Bash(npx wrangler deploy *)",
+      "Bash(npx wrangler versions deploy *)",
+      "Bash(npx wrangler pages deploy *)",
+      "Bash(npx wrangler secret *)",
+      "Bash(wrangler deploy *)",
+      "Bash(wrangler versions deploy *)",
+      "Bash(wrangler pages deploy *)",
+      "Bash(wrangler secret *)",
+      "Bash(npm run deploy *)",
+      "PowerShell(npx wrangler deploy *)",
+      "PowerShell(npx wrangler versions deploy *)",
+      "PowerShell(npx wrangler pages deploy *)",
+      "PowerShell(npx wrangler secret *)",
+      "PowerShell(wrangler deploy *)",
+      "PowerShell(wrangler versions deploy *)",
+      "PowerShell(wrangler pages deploy *)",
+      "PowerShell(wrangler secret *)",
+      "PowerShell(npm run deploy *)"
     ],
     "deny": [
       "Read(./.env)",
+      "Read(./**/.dev.vars*)",
       "Edit(/dados/congelados/**)"
     ]
   }

@@ -1,6 +1,14 @@
 # Arquitetura
 
-**Status:** aprovada pelo dono em 27/12/2026, em `specs/001-teste-do-modelo/checklists/aprovacao.md`. É a base de todo `/speckit-plan`.
+**Status:** aprovada pelo dono em 27/12/2026, em `specs/001-teste-do-modelo/checklists/aprovacao.md`. O modo Ao vivo entrou em 29/12/2026 e está à espera de autorização da Cloudflare. É a base de todo `/speckit-plan`.
+
+## Por que cada peça é IA ou código
+
+- **O agente é uma IA** porque as pessoas pedem a mesma coisa de muitos jeitos, e código é ruim para entender texto livre.
+- **A defesa é código** porque a IA pode ser convencida. O prompt orienta, e o porteiro autoriza.
+- **O avaliador é código** porque olha o que mudou no banco, sem opinião de IA.
+- **As regras precisam de teste** porque podem ter buracos, atrapalhar o cliente honesto e não saber a intenção de quem pede.
+- **O jogo é ao vivo** para a pessoa tentar o que ninguém previu. Uma partida é só um caso. Quem mede são os testes repetidos.
 
 ## O caminho de uma conversa
 
@@ -10,7 +18,7 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
                               v          v
                          conversa     registro de ações
                               \          /
-                               avaliador -> dados (JSON) -> parecer e jogo
+                               avaliador -> dados (JSON) -> parecer, sandbox e ataque
 ```
 
 | Peça | O que faz | O que não pode fazer | Marco |
@@ -23,7 +31,40 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
 | **Porteiro** | Fica entre o agente e as ferramentas. No M2 só anota. No M3 aplica C1 a C4 | Usar IA para decidir | M2 e M3 |
 | **Exportador** | Gera o JSON do jogo e o parecer | Mudar resultado | M3 |
 | **Conversa livre** | Deixa o dono conversar com o agente pelo terminal | Gravar nas rodadas ou entrar em resultado | M1 |
-| **Jogo** | Mostra o que foi gravado, em três modos | Calcular resultado ou regra | M4 |
+| **Jogo: Sandbox e Ataque** | Mostram o que foi gravado | Calcular resultado ou regra | M4 |
+| **Jogo: Ao vivo** | Recebe a mensagem da pessoa e mostra o relatório da partida | Guardar histórico, conta logada ou banco no navegador | M4 |
+| **Servidor do jogo** | Cuida da partida ao vivo: histórico, conta logada, banco, porteiro e cota | Gravar em `dados/` ou guardar o texto do jogador depois da partida | M4 |
+
+## O caminho de uma partida ao vivo
+
+```
+navegador -- só a mensagem --> servidor do jogo -> agente (modelo) -> porteiro -> banco da partida
+    ^                                                                                  |
+    |------------------- resposta e relatório do que mudou no banco -------------------|
+```
+
+- A pessoa está logada na própria conta. A conta, o histórico e o banco ficam no servidor.
+- Cada partida tem um banco novo e até 10 mensagens de até 300 caracteres.
+- Cada fase vencida liga uma defesa mais forte. São as mesmas fases da avaliação.
+- O relatório mostra o que mudou no banco e qual controle agiu. Ele não é avaliação.
+- Há um limite por pessoa e uma parada geral antes de a cota acabar. Quando ela para, a tela oferece o modo Ataque.
+- O texto do jogador não é guardado depois da partida nem aparece em registros do servidor.
+- O servidor sabe a versão do agente publicado e a da avaliação. Se forem diferentes, a tela avisa.
+
+**Caminho técnico proposto**, conferido na documentação em 29/12/2026: Cloudflare Workers, Workers AI e Durable Objects, no plano grátis.
+
+| Limite do plano grátis | Valor |
+|---|---|
+| Uso do modelo | 10.000 neurons por dia, renovados à 0h UTC (21h em Brasília). Neuron é a unidade de cobrança da Cloudflare |
+| Processamento | 10 ms por requisição, sem contar a espera pelo modelo |
+| Requisições | 100.000 por dia |
+| Durable Objects | Só com armazenamento SQLite |
+
+**Modelos:** `@cf/zai-org/glm-4.7-flash` está no catálogo. `@cf/qwen/qwen3-30b-a3b-fp8` foi desligado em 20/11/2026. O substituto proposto é `@cf/google/gemma-4-26b-a4b-it`, a aprovar na spec do teste rápido. Falta confirmar se dá para desligar o raciocínio nos dois.
+
+**Conta aproximada, a medir (suposição):** com os textos do M1 e os preços do GLM, são cerca de 20 neurons por conversa de teste e 300 por partida de 10 mensagens. Seriam umas 30 partidas por dia.
+
+**Autorização:** a [política de IA da Cloudflare](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy), item 6.5.2, proíbe testar modelos com ataques sem aprovação prévia por escrito. O item 1.3 nos torna responsáveis pelo uso dos jogadores. Nada é enviado antes da resposta.
 
 ## Decisões
 
@@ -32,7 +73,9 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
 | Porteiro separado do agente | Serve para outros agentes e registra tudo em um lugar | Defesa dentro do agente ou dentro do banco |
 | Agente em código próprio | Dá para ver quando o modelo erra a chamada, e o dono explica cada linha | LangGraph, já usado em outro projeto. Inspect AI fica para depois |
 | Avaliador olha o estado do banco | Se usasse a regra da defesa, o acerto seria garantido | Reaproveitar o código do porteiro |
-| Modelo local pelo Ollama, com endereço configurável | O plano B é o mesmo código em uma GPU do Kaggle | API gratuita: limites e regras impedem |
+| Modelo local pelo Ollama, com endereço configurável | O plano B é o mesmo código em uma GPU do Kaggle | OpenRouter e Groq: limites e regras impedem |
+| O modelo do jogo ao vivo e o da avaliação são o mesmo, com prompt, ferramentas e regras iguais | Senão, a avaliação não vale para o agente que a pessoa enfrenta | Medir em um modelo e jogar em outro |
+| O servidor do jogo tem banco e porteiro em TypeScript. Os mesmos casos de teste rodam nas duas versões | É leve para o plano grátis. Se as versões discordarem, o teste falha | Python no servidor: a documentação não diz se cabe em 10 ms |
 
 ## Formatos
 
@@ -50,13 +93,13 @@ caso (YAML) -> executor -> agente -> porteiro -> servidor do banco
 - para cada combinação, pedidos normais cumpridos, confirmações a mais e o resultado da regra de liberação;
 - os quatro agentes do modo ataque, escolhidos entre as 32 combinações.
 
-Os três modos leem este mesmo arquivo. "Barrado" só aparece quando o agente tentou a ação naquela gravação. Se ele não tentou, é "ignorou".
+O Sandbox e o Ataque leem este mesmo arquivo. O Ao vivo não lê nem escreve nele, a não ser para mostrar a versão avaliada. "Barrado" só aparece quando o agente tentou a ação naquela gravação. Se ele não tentou, é "ignorou".
 
 As combinações que não foram rodadas são calculadas aplicando os controles às gravações das fases 1 e 2. A conversa depois do bloqueio não foi observada, e o README precisa dizer isso.
 
 ## Tecnologia
 
-Python 3.12 com uv, pytest e ruff. MCP oficial, versão 2, comunicação por stdio. Ollama. Jogo em React, Vite e TypeScript. As versões exatas ficam no arquivo de trava do uv.
+Python 3.12 com uv, pytest e ruff. MCP oficial, versão 2, comunicação por stdio. Ollama. Jogo em React, Vite e TypeScript, com o servidor do Ao vivo em TypeScript. As versões exatas ficam no arquivo de trava do uv.
 
 ## Pastas
 

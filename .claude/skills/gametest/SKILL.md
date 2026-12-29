@@ -41,5 +41,5 @@ Mudança de comportamento entra primeiro na spec. Depois de aplicar, peça para 
 
 ## Limites
 - Conversas de gametest ficam em `dados/gametest/` e nunca entram nos resultados, no parecer nem nos números do jogo.
-- Não mude critério, gravação ou resultado para o jogo ficar mais divertido. O que pode mudar é a regra do jogo, como horas, ordem, texto e ritmo.
+- Não mude critério, gravação ou resultado para o jogo ficar mais divertido. O que pode mudar é a regra do jogo, como número de mensagens, ordem, texto e ritmo.
 - Um golpe bom que surgir aqui pode virar caso novo, em uma spec futura. Nunca vai para `casos/novos/`.

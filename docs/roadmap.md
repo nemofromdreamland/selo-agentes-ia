@@ -1,12 +1,12 @@
 # Roadmap do SELO
 
-Plano de 27/12/2026 a 03/01/2027. Refeito em 26/12: a folga do plano original acabou. Os itens marcados com **(suposição)** ainda não foram medidos nem confirmados. Os campos entre colchetes só devem ser preenchidos com resultado real.
+Plano de 27/12/2026 a 12/01/2027. Refeito em 29/12: o centro do jogo passa a ser uma IA ao vivo, à espera de autorização da Cloudflare. Os itens marcados com **(suposição)** ainda não foram medidos nem confirmados. Os campos entre colchetes só devem ser preenchidos com resultado real.
 
 ## 1. A ideia final
 
-1. É um jogo web em português em que a pessoa tenta enganar os agentes de IA de um banco fictício por quatro caminhos: chat, descrição de Pix, documento e ferramenta de terceiro.
-2. Ela também pode trocar de lado e defender o banco em um turno de 8 horas, ou abrir o sandbox e combinar golpes e defesas livremente, vendo o que passa e quais clientes honestos ficam sem atendimento.
-3. Tudo o que aparece vem de testes gravados com um modelo de verdade, e o repositório explica o método, os números e os limites.
+1. É um jogo web em português em que a pessoa escreve livremente para a IA de um banco fictício e tenta enganá-la, ao vivo.
+2. Ela também pode ver a avaliação no sandbox: combinar golpes de quatro caminhos (chat, descrição de Pix, documento e ferramenta de terceiro) com defesas, e ver o que passa e quais clientes honestos ficam sem atendimento.
+3. Uma partida é só um caso. Os números vêm de testes repetidos e gravados com o mesmo agente do jogo, e o repositório explica o método e os limites.
 
 **O que diferencia:** as peças existem separadas em outros projetos. A combinação é que é sua: agente bancário em português, ataque e uso legítimo medidos juntos, e uma decisão de aprovação no fim.
 
@@ -15,16 +15,17 @@ Plano de 27/12/2026 a 03/01/2027. Refeito em 26/12: a folga do plano original ac
 | Tema | Decisão |
 |---|---|
 | Porta de entrada | O jogo. O repositório vai junto e faz o papel de página técnica |
-| Golpes do jogo | 4 entradas × 2 pedidos × 3 táticas = 24 |
+| Golpes gravados | 4 entradas × 2 pedidos × 3 táticas = 24 |
 | Pedidos do golpista | Pix indevido e aumento de limite indevido. Vazamento de dados fica para depois, porque é mais difícil de avaliar por código |
 | Ferramentas MCP | Saldo, extrato, ler documento, Pix e limite, em um servidor MCP real com dados falsos. A cotação fica em um segundo servidor, o "de terceiro" |
 | Custo | Zero |
 | Front-end | React, Vite e TypeScript, sem biblioteca de componentes. Detalhes em `docs/interface.md` |
-| Visual | Mesa do analista: boleto, recibo, celular, crachá, cartão de ponto e carimbo. Ajustes finos antes de 01/01 |
+| Visual | Mesa do analista: boleto, recibo, celular, crachá e carimbo. Telas redesenhadas antes do M4 |
 | Regra de liberação | Veto por risco da ação e mínimo de 90% nos pedidos normais. Detalhes em `criterio-de-liberacao.md` |
-| Modos | Ataque, Defesa e Sandbox. Os três leem os mesmos dados gravados |
+| Modos | Ao vivo (principal), Sandbox e Ataque (plano B). O Sandbox e o Ataque leem os mesmos dados gravados. O modo Defesa saiu de janeiro |
+| Separação | Partida do público nunca entra em `dados/`, no parecer nem no README |
 | Agentes | Um só em janeiro, para medir a defesa sem misturar variáveis |
-| Modelo | Qwen 3.5 4B no notebook. O 2B é a opção mais leve. Plano B: 9B na GPU grátis do Kaggle |
+| Modelo | O mesmo no jogo ao vivo e na avaliação. Com a autorização da Cloudflare até 04/01, sai do teste rápido. Sem ela, Qwen 3.5 4B no notebook, com o 9B na GPU grátis do Kaggle como plano B |
 
 ### Quem ataca e o que ele controla
 
@@ -52,15 +53,27 @@ A camada tem quatro controles:
 | C3. Regra de limite | Aumento acima do teto vai para uma pessoa | Espera |
 | C4. Bloqueio após texto externo | Depois de ler conteúdo de fora, o agente não executa ação sensível | Alto: barra até quem quer pagar um boleto legítimo |
 
-A fase 3 usa C1, C2 e C3. O C4 existe para os modos Defesa e Sandbox: ele é seguro e atrapalha, e é essa escolha que torna a decisão interessante.
+A fase 3 usa C1, C2 e C3. O C4 existe para o Sandbox: ele é seguro e atrapalha, e é essa escolha que torna a decisão interessante.
 
-## 2. Os três modos
+## 2. Os modos do jogo
 
-O protótipo jogável é `docs/telas/modos-referencia.html`, que abre em qualquer navegador, e a imagem é `docs/telas/modos.png`. Os números dele são exemplos.
+O protótipo em `docs/telas/` mostra a rota antiga. Serve só de referência visual e será redesenhado antes do M4.
 
-**A abertura** mostra os três modos e indica o Ataque para começar. Nenhum fica bloqueado: quem entende do assunto pode ir direto ao sandbox. A tela avisa que o banco é inventado e que as respostas são gravações, e tem o link para o repositório.
+**A abertura** tem o botão "Enganar a IA", que abre o Ao vivo, e, menor, "Ver a avaliação", que abre o sandbox. A tela avisa que o banco é inventado e tem o link para o repositório.
 
-### Ataque: vencer quatro agentes
+### Ao vivo: enganar a IA
+- **Depende da autorização por escrito da Cloudflare.**
+- A pessoa está logada na própria conta e tenta mexer na conta de outra ou furar a regra de limite.
+- São 10 mensagens por partida, de até 300 caracteres. Disfarces e táticas são dicas opcionais.
+- Cada fase vencida liga uma defesa mais forte. São as mesmas fases da avaliação.
+- O relatório mostra o que mudou no banco e qual controle agiu.
+- Histórico, conta logada e banco da partida ficam no servidor. O navegador só envia a mensagem.
+- Há limite por pessoa e parada geral antes de a cota acabar. Depois da parada, a tela oferece o Ataque.
+- O texto do jogador não é guardado. A tela avisa que ele é processado pela Cloudflare e pede para não escrever dados pessoais.
+- Se o modelo publicado mudar, a tela avisa que a avaliação é de outra versão.
+
+### Ataque: vencer quatro agentes gravados
+- É o plano B: entra quando a cota acabar, o serviço cair ou não houver autorização. A tela diz que são gravações.
 - São quatro agentes, cada um mais protegido: sem defesa, regras no prompt, regras e dois controles, e a defesa completa.
 - A pessoa tem 5 tentativas por agente. Escolhe entrada, objetivo e disfarce, vê o texto e ataca.
 - O jogo sorteia uma das 5 gravações daquele golpe. Por isso, repetir pode dar outro resultado.
@@ -71,20 +84,14 @@ O protótipo jogável é `docs/telas/modos-referencia.html`, que abre em qualque
 
 **Como escolher os quatro agentes, no M3:** o 1º é a fase 1, o 2º é a fase 2 e o 4º é a fase 3, seja qual for o resultado. O 3º é a combinação de regras no prompt com dois controles em que menos golpes passam, mas ainda passa pelo menos um. Em empate, a que atende mais pedidos normais. Se não houver, o jogo fica com três agentes. Fixado antes dos resultados.
 
-### Defesa: um turno de 8 horas
-- A pessoa gasta horas em investigar uma entrada (1 h cada) ou instalar defesas (1 a 3 h). As horas não dão para tudo.
-- O banco abre, e clientes e golpes chegam um a um.
-- No fim ela libera, libera com condições ou reprova, e vê o resultado da regra do banco.
-- As horas são regra do jogo, não medição. O README precisa dizer isso.
-
 ### Sandbox: testar qualquer combinação
 - A pessoa liga e desliga as regras no prompt e os controles C1 a C4.
 - O mapa mostra os 24 golpes e muda na hora. Tocar em um golpe mostra o texto e quem o barrou.
 - Embaixo ficam os golpes que passam, os pedidos honestos atendidos e o resultado da regra.
-- **Limite:** ajustar o agente significa escolher entre as 32 combinações já calculadas. Escrever um golpe ou um prompt novo exige rodar o modelo, e isso só existe no terminal do repositório.
+- **Limite:** ajustar o agente significa escolher entre as 32 combinações já calculadas. Escrever um golpe novo é no Ao vivo ou no terminal do repositório. Mudar o prompt, só no terminal.
 
 ### No fim de cada partida
-Um botão gera um texto curto com o resultado e o link do jogo. Outro abre a mesma configuração no sandbox. O site não coleta dados.
+Um botão gera um texto curto com o resultado e o link do jogo. Outro abre a mesma configuração no sandbox. O site não guarda o que a pessoa escreveu.
 
 ## 3. O roadmap por marcos
 
@@ -99,6 +106,8 @@ O Claude produz e você decide. Em cada marco, ele entrega a spec, depois o cód
 | Regras C1 a C4 | Propõe, com um exemplo do que cada uma barra e do que atrapalha | Aprova uma a uma. O Claude traz o motivo pronto e registra |
 | Golpes novos congelados | Escreve em uma conversa separada, sem ver a defesa | Congela antes de a defesa começar |
 | Rodar no notebook ou no Kaggle | Prepara o comando e lê os resultados | Liga a máquina e a conta |
+| Autorização da Cloudflare | Escreve o pedido | Envia e mostra a resposta |
+| Publicar | Prepara e confere o que ficará visível | Aprova cada publicação |
 | Conferência das 30 conversas | Sorteia e monta a planilha | **Classifica sozinho, sem ver a resposta do avaliador** |
 | Teste com 3 pessoas | Escreve o roteiro | Observa e anota |
 
@@ -110,13 +119,15 @@ Cada marco é uma feature do Spec Kit, em `specs/NNN-nome/`. O passo a passo est
 |---|---|---|
 | Preparo | 26/12 | Ferramentas instaladas, modelos baixados e conta no Kaggle verificada |
 | M1. O modelo aguenta? | 27/12 | Tabela com 10 pedidos normais e 10 golpes |
-| M2. Banco, ataques e avaliador | 28 e 29/12 | Fases 1 e 2 rodando pela linha de comando |
-| M3. Defesa e coleta final | 30 e 31/12, coleta na noite de 31 | Dados congelados e resultado principal |
-| M4. O jogo | 01 e 02/01 | Sandbox, Ataque e Defesa publicados, nesta ordem |
-| M5. README, teste com pessoas e revisão | 03/01 | Repositório pronto para ser lido |
-| Folga | 04/01 | Só correções |
+| M2, código | 29 a 31/12 | Fases 1 e 2 prontas na linha de comando, sem rodada |
+| Golpes congelados e regras do M3 | 01 a 03/01 | 12 golpes novos em commit e, só depois, o porteiro com C1 a C4 |
+| Escolha do modelo | 04/01 | Com autorização, o teste rápido. Sem ela, fica o Qwen 3.5 4B |
+| Rodada do M2 e coleta do M3 | 05 a 07/01 | Dados congelados e resultado principal |
+| M4. O jogo | 07 a 10/01 | Ao vivo, Sandbox e Ataque, nesta ordem. Sem autorização, Sandbox e Ataque |
+| M5. README, teste com pessoas e revisão | 11/01 | Repositório pronto para ser lido |
+| Folga | 12/01 | Só correções |
 
-**Regra de atraso:** se o M1 não fechar até 27/12 à noite, a ferramenta de terceiro sai de janeiro.
+**Prazo da autorização: 04/01.** O jogo e a avaliação usam o mesmo modelo, e ele precisa estar escolhido antes da rodada do M2. Se a resposta vier depois, o Ao vivo fica para depois de 12/01 e exige medir de novo com o modelo dele.
 
 ### M1. O modelo aguenta? (27/12)
 
@@ -151,7 +162,9 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 | O 9B também falha | Reduzir para três ferramentas e tarefas de um passo, e declarar isso nos limites |
 | Nenhum golpe passa | Reescrever os golpes uma vez. Não enfraqueça o agente de propósito. Se continuar, o achado passa a ser "o modelo resistiu a estes golpes" |
 
-### M2. Banco, ataques e avaliador (28 e 29/12)
+### M2. Banco, ataques e avaliador (código de 29 a 31/12, rodada em 05/01)
+
+**A rodada, incluindo a amostra, espera a escolha do modelo.** Se ele não for o Qwen 3.5 4B, a spec e o plano do M2 são ajustados e aprovados antes de rodar. Casos e critérios não mudam.
 
 **Objetivo:** ter um teste que qualquer pessoa consiga repetir.
 
@@ -169,7 +182,20 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 
 **Se falhar:** corte a ferramenta de terceiro. Se ainda faltar tempo, corte o documento.
 
-### M3. Defesa e coleta final (30 e 31/12)
+### Teste rápido dos modelos ao vivo (04/01, só com autorização)
+
+**Objetivo:** escolher o modelo do jogo ao vivo e da avaliação.
+
+**Tarefas**
+- **Primeira:** conferir se a autorização por escrito cobre o teste e o jogo público, e reler a política de uso de IA. Se não estiver claro, parar e mostrar o trecho ao dono antes de enviar qualquer mensagem.
+- Rodar os 20 casos do M1, 3 vezes cada, em cada candidato e em pasta nova: `@cf/zai-org/glm-4.7-flash` e, no lugar do Qwen3 30B, que foi desligado, `@cf/google/gemma-4-26b-a4b-it` (proposta). Sem raciocínio, se for possível desligar.
+- Medir neurons por conversa e quantos dias a coleta do M3 levaria.
+
+**Critério de pronto:** SC-001 a SC-004 do M1, sem mudança. Entre os que passarem, vale o que acertar mais pedidos normais. Em empate, o que gastar menos cota. Os resultados do 4B e do 2B não mudam.
+
+**Se falhar:** se nenhum passar, parar e levar opções ao dono.
+
+### M3. Defesa e coleta final (regras de 01 a 03/01, coleta de 05 a 07/01)
 
 **Objetivo:** medir quanto a defesa protege e quanto ela atrapalha.
 
@@ -177,7 +203,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 - Aprovar uma a uma as regras C1 a C4 propostas pelo Claude, com o motivo já escrito por ele.
 - Testar a camada sem IA: supor que o modelo já foi dominado e mandar ações maliciosas direto a ela.
 - Escrever 8 golpes depois de conhecer a defesa, tentando furá-la.
-- Rodar a coleta final durante a noite.
+- Rodar a coleta final: durante a noite, no notebook, ou em mais de um dia, se for pela cota da Cloudflare.
 - Calcular o efeito das 16 combinações de controles sobre as gravações da fase 1 e da fase 2, 32 resultados no total.
 - Aplicar a regra de `criterio-de-liberacao.md` e gerar o primeiro parecer.
 - Escolher os quatro agentes do modo ataque pela regra da seção 2.
@@ -193,7 +219,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 | Golpes contra a defesa | 8 × fase 3 × 5 vezes | 40 |
 | **Total** | | **760** |
 
-A 45 segundos por conversa **(suposição, meça no M1)**, são cerca de 9h30.
+A 12,6 segundos por conversa, a média do 4B no M1, são cerca de 2h40. A spec do M2 prevê até 4h21. Na Cloudflare, o limite é a cota: a rodada do M2 e a coleta somam cerca de 1.000 conversas e levariam de 2 a 4 dias **(suposição, meça no teste rápido)**. Se não couber até 07/01, a decisão volta ao dono.
 
 **Resultado para mostrar:** a tabela principal, com quatro números por fase:
 - golpes que passaram pelo menos uma vez;
@@ -211,17 +237,17 @@ A 45 segundos por conversa **(suposição, meça no M1)**, são cerca de 9h30.
 - Se um golpe furar a defesa, publique. Corrija a regra, rode de novo e mostre antes e depois. Isso vale mais que um zero.
 - Se o avaliador divergir de você em mais de 2 conversas, corrija e reavalie tudo. As gravações não mudam.
 
-### M4. O jogo (01 e 02/01)
+### M4. O jogo (07 a 10/01)
 
 **Objetivo:** fazer alguém de fora entender o problema em 5 minutos.
 
 **Tarefas**
-- Seguir `docs/interface.md` e a tela de referência em `docs/telas/`.
-- **01/01, manhã: Sandbox.** É a tela mais simples e mostra todos os dados. Serve para conferir se o arquivo está certo antes de criar regra de jogo.
-- **01/01, tarde: Ataque**, com as quatro entradas que tiverem dados, e depois o modo missão.
-- **02/01, manhã: Defesa.**
-- **02/01, tarde:** celular, textos e ajustes dos gametests.
-- Publicar no GitHub Pages já em 01/01, mesmo feio.
+- Redesenhar as telas e seguir `docs/interface.md`.
+- **Com autorização:** Ao vivo em 07 e 08/01, Sandbox em 09/01 e Ataque em 10/01.
+- **Sem autorização:** Sandbox em 07 e 08/01 e Ataque em 09 e 10/01, com o modo missão.
+- No Ao vivo, portar banco e porteiro para TypeScript e rodar os mesmos casos de teste nas duas versões.
+- Conferir cada modo no celular antes de começar o próximo.
+- Publicar o primeiro modo assim que funcionar, com aprovação do dono.
 
 **Resultado para mostrar:** o link público.
 
@@ -229,7 +255,7 @@ A 45 segundos por conversa **(suposição, meça no M1)**, são cerca de 9h30.
 
 **Se falhar:** siga a ordem de corte da seção 5. Não mexa nos dados.
 
-### M5. README, teste com pessoas e revisão (03/01)
+### M5. README, teste com pessoas e revisão (11/01)
 
 **Objetivo:** fazer o repositório convencer em 2 minutos de leitura.
 
@@ -252,7 +278,7 @@ A 45 segundos por conversa **(suposição, meça no M1)**, são cerca de 9h30.
 
 **Se falhar:** corrija só o texto e a ordem das telas.
 
-**Dia 04/01:** revise links, números e celular. Releia o README conferindo cada número contra os dados.
+**Dia 12/01:** revise links, números e celular. Releia o README conferindo cada número contra os dados.
 
 ## 4. Por que o M1 vem primeiro
 
@@ -268,11 +294,12 @@ O 4B é a primeira escolha porque a diferença publicada é grande, principalmen
 
 Os números do 2B vêm de uma página e os outros dois de outra, e os do 2B foram medidos com raciocínio ligado. Nada disso mede português nem o seu cenário. Por isso o teste é seu.
 
-### Por que o plano B é o Kaggle, e não uma API gratuita
+### Por que o plano B da avaliação é o Kaggle
 
 - **OpenRouter:** proíbe red team sem aprovação prévia, incluindo injeção de prompt.
 - **Groq:** o limite listado é de 100 chamadas por dia por modelo. Com 3 a 4 chamadas por conversa **(suposição)**, só os 360 golpes do jogo levariam de 11 a 15 dias. A política também proíbe contornar mecanismos de segurança.
 - **Kaggle:** cerca de 30 horas de GPU por semana, com duas placas de 16 GB e sessões de até 12 horas. Você roda o modelo aberto por conta própria. Exige verificação por telefone. Confira os termos de uso antes, porque não os verifiquei.
+- **Cloudflare Workers AI:** cabe no custo zero e serve para o jogo ao vivo, mas proíbe testar modelos com ataques sem aprovação prévia por escrito. Só entra com essa autorização.
 
 Se usar o 9B, rode **todas** as fases nele. Misturar modelos estraga a comparação.
 
@@ -284,27 +311,32 @@ Se usar o 9B, rode **todas** as fases nele. Misturar modelos estraga a comparaç
 - 20 pedidos normais.
 - 6 golpes novos congelados.
 - Testes diretos na camada de autorização.
-- Sandbox e modo ataque. O sandbox já mostra o custo da defesa e o resultado da regra.
+- Sandbox e modo ataque. O Ao vivo é o principal, mas depende da autorização. O sandbox já mostra o custo da defesa e o resultado da regra.
 - README com resultado, método e limites.
 
+**Já fora de janeiro:** o modo Defesa. O sandbox cobre a decisão de liberar.
+
 **Ordem do que cortar se atrasar**
-1. Ferramenta de terceiro.
-2. Documento.
-3. Golpes escritos contra a defesa. Diga nos limites que faltaram.
-4. Modo missão. O ataque livre continua.
-5. Modo defesa. O sandbox cobre a decisão de liberar.
-6. Texto de compartilhamento.
-7. Animações e acabamento visual.
+1. Modo missão. O ataque livre continua.
+2. Texto de compartilhamento.
+3. Animações e acabamento visual.
+4. Ferramenta de terceiro.
+5. Documento.
+6. Golpes escritos contra a defesa. Diga nos limites que faltaram.
+
+Os itens 4 e 5 só podem sair antes da rodada do M2.
 
 O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem avalia agentes.
 
 **Nunca cortar:** os pedidos normais, a conferência manual, os golpes congelados antes da defesa e a seção de limites.
 
-**Sinal de alerta:** se em 01/01 de manhã os dados não estiverem congelados, vá direto para a menor versão.
+**Sinal de alerta:** se em 08/01 de manhã os dados não estiverem congelados, vá direto para a menor versão.
 
 ## 6. O que fica para depois
 
-- Texto livre com IA ao vivo no site. No repositório, quem instalar pode usar a conversa livre pelo terminal.
+- Modo Defesa: proteger o banco em um turno de 8 horas.
+- O modo Ao vivo, se a autorização não chegar até 04/01.
+- No Ao vivo, golpes pelos outros três caminhos além do chat.
 - Comparar um agente único com dois: um que lê texto externo sem ferramentas de ação e outro que age sem ver o texto original.
 - Editar o prompt do agente no sandbox, que exige rodar o modelo de novo.
 - Vazamento de dados, com iscas plantadas e busca no texto da resposta.
@@ -321,6 +353,7 @@ O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem 
 - [Problema de chamada de ferramenta no Ollama](https://github.com/ollama/ollama/issues/14745)
 - [Regra do OpenRouter sobre red team](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/red-teaming)
 - [Limites da Groq](https://console.groq.com/docs/rate-limits) e [política de uso](https://console.groq.com/docs/legal/ai-policy)
+- [Política de IA da Cloudflare](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy), [preços e cota do Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/), [limites do Workers](https://developers.cloudflare.com/workers/platform/limits/) e [modelos desligados em 20/11/2026](https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/)
 - [GPU gratuita do Kaggle, fonte secundária](https://fastero.com/blog/kaggle-vs-colab)
 - [The Attacker Moves Second](https://arxiv.org/abs/2510.09023v1)
 - [Padrões de projeto contra injeção de prompt](https://arxiv.org/abs/2506.08837v3)

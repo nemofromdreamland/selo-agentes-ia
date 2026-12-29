@@ -4,15 +4,15 @@ Cada sessão vira um arquivo `GTnn-tema.md`, criado pelo `/gametest`. As frases 
 
 | Sessão | Quando | O que jogar | O que descobrir |
 |---|---|---|---|
-| GT0 | Até 30/12 | Protótipo dos três modos, no quadro de telas | Qual modo prende, e se "nada passa por ele" é uma escolha difícil |
+| GT0 | Cancelado em 29/12 | Protótipo antigo, com Ataque, Defesa e Sandbox | O protótipo mostra a rota antiga |
 | GT1 | M1 | Conversar com o agente no terminal e tentar enganá-lo | Se atacar uma IA de verdade é interessante, e que ataques vêm à cabeça |
 | GT2 | M2 | Esconder uma ordem no documento e na cotação | Se dá para entender os quatro caminhos sem explicação |
 | GT3 | M3 | Atacar com o porteiro ligado e fazer pedidos honestos | Se a defesa parece justa ou irritante |
-| GT4 | 01/01 | Sandbox e modo ataque, no celular, com dados reais | Onde a pessoa trava e se 5 tentativas é um bom número |
-| GT5 | 02/01 | Modo defesa e uma partida em cada modo | Se as 8 horas obrigam a escolher e se dá vontade de jogar de novo |
+| GT4 | 08/01 | O primeiro modo pronto, no celular: Ao vivo, com a autorização, ou Sandbox | Onde a pessoa trava e, no Ao vivo, se 10 mensagens bastam |
+| GT5 | 10/01 | Uma partida em cada modo pronto | Se fica claro o que é ao vivo e o que é gravação, e se dá vontade de jogar de novo |
 
 **Quem joga:** o dono joga a partir do GT4, quando houver tela. O Claude Code joga o GT1, o GT2 e o GT3 e registra isso, sem supor a reação do dono (aprovado pelo dono, 27/12).
 
 No M5, 3 pessoas jogam sem ajuda. Elas veem o que o dono já não consegue ver.
 
-As conversas ficam em `dados/gametest/` e não entram em nenhum resultado.
+As conversas do dono e do Claude Code ficam em `dados/gametest/` e não entram em nenhum resultado. Partidas do público não são gravadas em `dados/`.

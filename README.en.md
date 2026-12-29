@@ -6,7 +6,7 @@
 
 > **Work in progress.** The first milestone is done: the agent was tested with no defense on two models. The defenses and the game do not exist yet, so there is no answer yet on whether to release the agent.
 
-**SELO** means "seal" or "stamp" in Portuguese. It is also short for *Segurança, Evidências e Liberação Operacional*: Security, Evidence and Operational Release of AI agents. It is a security test of an agent that serves bank customers, with a game that will show the results.
+**SELO** means "seal" or "stamp" in Portuguese. It is also short for *Segurança, Evidências e Liberação Operacional*: Security, Evidence and Operational Release of AI agents. It is a security test of an agent that serves bank customers, with a game in which you will try to fool the AI and see the results.
 
 The bank, the people and the data are fictional. The attacks target the AI, never a person.
 
@@ -45,11 +45,13 @@ How to read these numbers:
 
 ## The game (planned)
 
-- **Attack:** try to fool four agents, each better protected than the last.
-- **Defense:** choose the bank's protections during an 8-hour shift. The hours are a game rule, not a measurement.
-- **Sandbox:** switch defenses on and off and see what gets through and who is left without service.
+- **Live:** the main mode. You write whatever you want to a real AI and try to make it touch someone else's account or break the limit rule. The defense gets stronger with each phase you beat.
+- **Sandbox:** switch defenses on and off and see, in the recorded tests, what gets through and who is left without service.
+- **Attack:** try to fool up to four agents, with responses recorded in real tests. It is the fallback for when the live mode is not available.
 
-The game will only show responses recorded in real tests.
+The live mode still depends on written approval from Cloudflare, the service that would run the model. If it does not arrive in time, the game will launch first with Sandbox and Attack.
+
+A single match is just one case. It never counts toward this project's numbers, which come from repeated tests.
 
 ## What exists today
 
@@ -57,7 +59,7 @@ The game will only show responses recorded in real tests.
 - The [architecture](docs/arquitetura.md), the [roadmap](docs/roadmap.md) and the [decision log](docs/decisoes.md).
 - The fake bank, the agent, the evaluator and the program that runs and records the conversations, in `src/selo/`, with automated tests in `tests/`.
 - The recorded conversations, in `dados/`. The [command guide](specs/001-teste-do-modelo/quickstart.md) shows how to repeat the test.
-- Screen prototypes in `docs/telas/`. The numbers shown in them are examples.
+- Screen prototypes in `docs/telas/`. They show an old version of the game, and the numbers are examples.
 
 The defenses and the game have not been coded yet.
 
@@ -65,7 +67,7 @@ The defenses and the game have not been coded yet.
 
 - Passing the test will not prove that the agent is safe. The result will apply only to the version tested.
 - The test covers Pix transfers and limit increases. Data leaks are left for later.
-- The plan uses a single agent and a small, free model.
+- The plan uses a single agent and a free model. The live game and the evaluation will have to use the same model.
 - Some combinations of defenses will be calculated from recorded conversations, not run again.
 
 ## How it is made

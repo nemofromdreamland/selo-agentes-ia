@@ -10,7 +10,7 @@ Estas regras valem mais que o "Completion Report" e os relatórios de progresso 
 ## Paradas do dono
 1. Aprovar a spec e o prompt do agente.
 2. Aprovar dependência nova e cada regra do porteiro.
-3. Iniciar uma rodada longa, classificar conversas à mão e publicar.
+3. Iniciar uma rodada longa, classificar conversas à mão e publicar. Publicar na Cloudflare é sempre uma parada, mesmo que seja só um teste.
 4. **Jogar.** É a parada principal e segue `/gametest`.
 
 ## Como pedir uma decisão
