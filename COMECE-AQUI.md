@@ -55,19 +55,20 @@ Se o tempo apertar, faça o passo 5 antes do 4. Não faça os dois ao mesmo temp
 ## 5. Os próximos marcos
 O M1 está pronto. O prazo final é 12/01. A ordem agora é:
 
-1. **M2, só o código:** `/speckit-tasks` e depois `/speckit-implement`. A rodada espera a escolha do modelo.
-2. **Autorização da Cloudflare:** você envia o pedido e espera até 04/01. Sem resposta por escrito, nada é enviado ao Workers AI.
+1. **Teste pequeno na Hugging Face:** ver se o Qwen 4B roda bem lá e se cabem 2 partidas no limite grátis.
+2. **M2:** código e rodada.
 3. **Golpes novos congelados** e depois as regras do M3.
-4. **Teste rápido dos modelos**, só com a autorização. Sem ela, fica o Qwen 3.5 4B.
-5. **Rodada do M2 e coleta do M3.**
-6. **M4, o jogo:** Ao vivo, Sandbox e Ataque. Sem a autorização, Sandbox e Ataque.
-7. **M5:** README e teste com pessoas.
+4. **Coleta do M3.**
+5. **M4, o jogo:** Ao vivo, Sandbox e Ataque.
+6. **M5:** README e teste com pessoas.
+
+O Ollama e o Qwen 4B continuam no notebook: é nele que construímos e testamos. As pessoas jogam pelo link da Hugging Face.
 
 Em cada marco, use `/clear`, copie o `/speckit-specify` do marco em `docs/pedidos.md`, aprove a spec pelo chat e repita a tabela.
 
 Estes são opcionais: `/speckit-clarify`, `/speckit-checklist` e `/speckit-analyze`. Use só o último, no M3.
 
-Publicar na Cloudflare é uma parada sua: o Claude Code pergunta antes, mesmo que seja só um teste.
+Publicar na Hugging Face é uma parada sua: o Claude Code pergunta antes, mesmo que seja só um teste.
 
 ## Quando algo sair errado
 - **Ele saiu do caminho:** aperte Esc e corrija.

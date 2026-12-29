@@ -49,7 +49,7 @@ How to read these numbers:
 - **Sandbox:** switch defenses on and off and see, in the recorded tests, what gets through and who is left without service.
 - **Attack:** try to fool up to four agents, with responses recorded in real tests. It is the fallback for when the live mode is not available.
 
-The live mode still depends on written approval from Cloudflare, the service that would run the model. If it does not arrive in time, the game will launch first with Sandbox and Attack.
+The plan is to run the live mode on Hugging Face's free GPU, with Qwen 3.5 4B. Each visitor will have a daily limit on AI use. This has not been tested yet. If it does not work, the game will launch with Sandbox and Attack.
 
 A single match is just one case. It never counts toward this project's numbers, which come from repeated tests.
 

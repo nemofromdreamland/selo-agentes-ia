@@ -6,12 +6,11 @@ Responda em português, com palavras simples. O dono precisa saber explicar cada
 O projeto usa o Spec Kit. As regras estão em `.specify/memory/constitution.md`.
 
 ## Estado em 29/12/2026
-- **M1** concluído. **M2** com spec, plano e prompt aprovados, sem código.
-- **Próxima entrega:** o código do M2, sem rodada.
-- **À espera:** autorização por escrito da Cloudflare, até 04/01. Sem ela, não envie nenhuma mensagem ao Workers AI, nem de teste. Com ela, vem o teste rápido dos modelos. A rodada do M2 só começa depois da escolha do modelo.
+- **M1** concluído. **M2** com spec, plano e prompt aprovados, sem código. O modelo é o Qwen 3.5 4B.
+- **Próxima entrega:** teste pequeno na Hugging Face. Depois, o M2.
 
 ## O jogo
-- **Ao vivo** (principal, à espera da autorização): a pessoa escreve livremente para a IA.
+- **Ao vivo** (principal): a pessoa escreve livremente para a IA. Roda na GPU gratuita da Hugging Face (ZeroGPU).
 - **Sandbox:** mostra a avaliação.
 - **Ataque:** gravações. É o plano B do Ao vivo.
 

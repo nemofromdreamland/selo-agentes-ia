@@ -31,7 +31,19 @@
       "PowerShell(wrangler versions deploy *)",
       "PowerShell(wrangler pages deploy *)",
       "PowerShell(wrangler secret *)",
-      "PowerShell(npm run deploy *)"
+      "PowerShell(npm run deploy *)",
+      "Bash(hf upload *)",
+      "Bash(hf repo *)",
+      "Bash(hf repos *)",
+      "Bash(uvx hf *)",
+      "Bash(uv run hf *)",
+      "Bash(huggingface-cli *)",
+      "PowerShell(hf upload *)",
+      "PowerShell(hf repo *)",
+      "PowerShell(hf repos *)",
+      "PowerShell(uvx hf *)",
+      "PowerShell(uv run hf *)",
+      "PowerShell(huggingface-cli *)"
     ],
     "deny": [
       "Read(./.env)",

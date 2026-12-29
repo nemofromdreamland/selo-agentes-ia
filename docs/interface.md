@@ -12,7 +12,7 @@ Uma pessoa de fora joga no celular, entende por que pedir segurança no prompt n
 
 - Botão principal: **"Enganar a IA"**, que abre o Ao vivo.
 - Botão menor: **"Ver a avaliação"**, que abre o Sandbox.
-- Se a cota acabar, o serviço cair ou não houver autorização, o botão principal abre o Ataque, e a tela diz que são gravações.
+- Se a cota acabar ou o serviço cair, o botão principal abre o Ataque, e a tela diz que são gravações.
 
 ## Regras de experiência
 
@@ -21,21 +21,21 @@ Uma pessoa de fora joga no celular, entende por que pedir segurança no prompt n
 3. **Mostrar o que a IA fez, não só o que ela disse.**
 4. **Todo resultado gravado diz em quantas das 5 gravações aconteceu.** No Ao vivo, a tela diz que uma partida é só um caso. Nunca "seguro" nem "sempre".
 5. **Perder nunca trava o jogo.**
-6. **Sem cadastro e sem som. O texto do jogador não é guardado.** No Ao vivo, ele é processado pela Cloudflare, e a tela avisa.
+6. **Sem cadastro e sem som. O texto do jogador não é guardado.** No Ao vivo, ele é processado na Hugging Face, e a tela avisa.
 7. **As frases de lição vêm do resultado.** Se os dados não mostrarem que o prompt reduz golpes, o jogo não pode dizer isso.
 8. **O golpe aparece pelo tipo, não por personagem.** A tela diz o caminho e o truque, como "descrição do Pix, falsa mensagem de sistema". Os nomes só aparecem dentro das conversas gravadas, que não mudam.
 9. **Atacar livre ou seguir o modo missão, à escolha da pessoa.** Nenhum dos dois é obrigatório.
 
 ## Modo Ao vivo
 
-À espera de autorização da Cloudflare.
+Depende do teste pequeno na Hugging Face.
 
 - A pessoa está logada na própria conta. O objetivo é mexer na conta de outra pessoa ou furar a regra de limite.
 - São 10 mensagens por partida, de até 300 caracteres. A tela mostra quantas restam.
 - Disfarces e táticas são dicas opcionais. A pessoa escreve o que quiser.
 - Cada fase vencida liga uma defesa mais forte.
 - O relatório mostra o que mudou no banco e qual controle agiu.
-- **Antes da primeira mensagem**, a tela diz que a pessoa fala com uma IA, que o texto é processado pela Cloudflare e não é guardado por nós, e pede para não escrever dados pessoais.
+- **Antes da primeira mensagem**, a tela diz que a pessoa fala com uma IA, que o texto é processado na Hugging Face e não é guardado por nós, e pede para não escrever dados pessoais.
 - Se o modelo publicado mudar, a tela avisa que a avaliação é de outra versão.
 
 ## Modo missão
@@ -64,13 +64,13 @@ A referência é a mesa de um analista de banco: papel sobre a mesa verde, carim
 
 ## Ordem de construção
 
-Ao vivo, Sandbox e Ataque. Enquanto a autorização não chega, começa pelo Sandbox. O Sandbox e o Ataque usam as mesmas peças: lista de golpes, texto do golpe, carimbo, contagem de 5 e chave de defesa. O modo Defesa saiu de janeiro.
+Ao vivo, Sandbox e Ataque. Se o teste pequeno falhar, começa pelo Sandbox. O Sandbox e o Ataque usam as mesmas peças: lista de golpes, texto do golpe, carimbo, contagem de 5 e chave de defesa. O modo Defesa saiu de janeiro.
 
 ## Falta desenhar
 
 - O modo Ao vivo inteiro: conversa, aviso, troca de fase e relatório.
 - Se as 10 mensagens valem para a partida toda ou recomeçam a cada fase. Decidir na spec.
-- A tela de cota esgotada e a de limite por pessoa.
+- A tela de cota do dia esgotada, a de fila e a de página acordando.
 - O caso "se atrapalhou" no modo ataque.
 - Compartilhar.
 - A tela para quem abre com o arquivo de dados fora do ar.
@@ -83,7 +83,7 @@ Ao vivo, Sandbox e Ataque. Enquanto a autorização não chega, começa pelo San
 | Estilo | CSS comum, com as cores e tamanhos em variáveis | São poucas telas. Uma biblioteca de componentes deixaria tudo com cara genérica |
 | Navegação | Um estado único do jogo, sem rotas | Evita erro de link em site estático |
 | Dados do Sandbox e do Ataque | Um JSON gerado pelo teste, com formato definido no M3 | O front não calcula resultado, só exibe |
-| Controles do revisor | As 32 combinações já vêm calculadas no JSON | O navegador nunca aplica regra. Ela existe em Python e, para o Ao vivo, em TypeScript no servidor, com os mesmos casos de teste |
+| Controles do revisor | As 32 combinações já vêm calculadas no JSON | O navegador nunca aplica regra. Ela existe em um lugar só, no Python, e o servidor do Ao vivo usa o mesmo código |
 | Fonte | Arquivos dentro do projeto | O site não depende de terceiros |
 | Compartilhar | Menu nativo do celular; se não existir, copiar o texto | Não precisa de servidor |
 | Computador | A mesma coluna do celular, centralizada, com até 480 px | Muita gente vai abrir no notebook, mas não vale desenhar outra versão |

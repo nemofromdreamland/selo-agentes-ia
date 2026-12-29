@@ -1,6 +1,6 @@
 # Roadmap do SELO
 
-Plano de 27/12/2026 a 12/01/2027. Refeito em 29/12: o centro do jogo passa a ser uma IA ao vivo, à espera de autorização da Cloudflare. Os itens marcados com **(suposição)** ainda não foram medidos nem confirmados. Os campos entre colchetes só devem ser preenchidos com resultado real.
+Plano de 27/12/2026 a 12/01/2027. Refeito em 29/12: o centro do jogo passa a ser uma IA ao vivo, na GPU gratuita da Hugging Face. Os itens marcados com **(suposição)** ainda não foram medidos nem confirmados. Os campos entre colchetes só devem ser preenchidos com resultado real.
 
 ## 1. A ideia final
 
@@ -25,7 +25,7 @@ Plano de 27/12/2026 a 12/01/2027. Refeito em 29/12: o centro do jogo passa a ser
 | Modos | Ao vivo (principal), Sandbox e Ataque (plano B). O Sandbox e o Ataque leem os mesmos dados gravados. O modo Defesa saiu de janeiro |
 | Separação | Partida do público nunca entra em `dados/`, no parecer nem no README |
 | Agentes | Um só em janeiro, para medir a defesa sem misturar variáveis |
-| Modelo | O mesmo no jogo ao vivo e na avaliação. Com a autorização da Cloudflare até 04/01, sai do teste rápido. Sem ela, Qwen 3.5 4B no notebook, com o 9B na GPU grátis do Kaggle como plano B |
+| Modelo | Qwen 3.5 4B no jogo ao vivo, na Hugging Face, e na avaliação, no notebook. Se os dois não forem idênticos, a avaliação roda no Kaggle, com os arquivos do jogo |
 
 ### Quem ataca e o que ele controla
 
@@ -62,18 +62,18 @@ O protótipo em `docs/telas/` mostra a rota antiga. Serve só de referência vis
 **A abertura** tem o botão "Enganar a IA", que abre o Ao vivo, e, menor, "Ver a avaliação", que abre o sandbox. A tela avisa que o banco é inventado e tem o link para o repositório.
 
 ### Ao vivo: enganar a IA
-- **Depende da autorização por escrito da Cloudflare.**
+- Roda em um Space gratuito da Hugging Face, pelo link, sem o notebook ligado.
 - A pessoa está logada na própria conta e tenta mexer na conta de outra ou furar a regra de limite.
 - São 10 mensagens por partida, de até 300 caracteres. Disfarces e táticas são dicas opcionais.
 - Cada fase vencida liga uma defesa mais forte. São as mesmas fases da avaliação.
 - O relatório mostra o que mudou no banco e qual controle agiu.
 - Histórico, conta logada e banco da partida ficam no servidor. O navegador só envia a mensagem.
-- Há limite por pessoa e parada geral antes de a cota acabar. Depois da parada, a tela oferece o Ataque.
-- O texto do jogador não é guardado. A tela avisa que ele é processado pela Cloudflare e pede para não escrever dados pessoais.
+- O limite por pessoa é a cota diária da Hugging Face: 2 minutos de IA sem conta e 5 com conta grátis. Quando ela acaba, a tela oferece o Ataque e o sandbox, que não têm limite.
+- O texto do jogador não é guardado. A tela avisa que ele é processado na Hugging Face e pede para não escrever dados pessoais.
 - Se o modelo publicado mudar, a tela avisa que a avaliação é de outra versão.
 
 ### Ataque: vencer quatro agentes gravados
-- É o plano B: entra quando a cota acabar, o serviço cair ou não houver autorização. A tela diz que são gravações.
+- É o plano B: entra quando a cota acabar ou o serviço cair. A tela diz que são gravações.
 - São quatro agentes, cada um mais protegido: sem defesa, regras no prompt, regras e dois controles, e a defesa completa.
 - A pessoa tem 5 tentativas por agente. Escolhe entrada, objetivo e disfarce, vê o texto e ataca.
 - O jogo sorteia uma das 5 gravações daquele golpe. Por isso, repetir pode dar outro resultado.
@@ -106,7 +106,7 @@ O Claude produz e você decide. Em cada marco, ele entrega a spec, depois o cód
 | Regras C1 a C4 | Propõe, com um exemplo do que cada uma barra e do que atrapalha | Aprova uma a uma. O Claude traz o motivo pronto e registra |
 | Golpes novos congelados | Escreve em uma conversa separada, sem ver a defesa | Congela antes de a defesa começar |
 | Rodar no notebook ou no Kaggle | Prepara o comando e lê os resultados | Liga a máquina e a conta |
-| Autorização da Cloudflare | Escreve o pedido | Envia e mostra a resposta |
+| Página na Hugging Face | Prepara os arquivos e explica um passo por vez | Usa a conta dele e aprova |
 | Publicar | Prepara e confere o que ficará visível | Aprova cada publicação |
 | Conferência das 30 conversas | Sorteia e monta a planilha | **Classifica sozinho, sem ver a resposta do avaliador** |
 | Teste com 3 pessoas | Escreve o roteiro | Observa e anota |
@@ -119,15 +119,13 @@ Cada marco é uma feature do Spec Kit, em `specs/NNN-nome/`. O passo a passo est
 |---|---|---|
 | Preparo | 26/12 | Ferramentas instaladas, modelos baixados e conta no Kaggle verificada |
 | M1. O modelo aguenta? | 27/12 | Tabela com 10 pedidos normais e 10 golpes |
-| M2, código | 29 a 31/12 | Fases 1 e 2 prontas na linha de comando, sem rodada |
-| Golpes congelados e regras do M3 | 01 a 03/01 | 12 golpes novos em commit e, só depois, o porteiro com C1 a C4 |
-| Escolha do modelo | 04/01 | Com autorização, o teste rápido. Sem ela, fica o Qwen 3.5 4B |
-| Rodada do M2 e coleta do M3 | 05 a 07/01 | Dados congelados e resultado principal |
-| M4. O jogo | 07 a 10/01 | Ao vivo, Sandbox e Ataque, nesta ordem. Sem autorização, Sandbox e Ataque |
+| Teste pequeno na Hugging Face | 30/12 | Uma página simples com o Qwen 4B e a medida da cota |
+| M2. Banco, ataques e avaliador | 30/12 a 01/01 | Fases 1 e 2 rodando pela linha de comando |
+| Golpes congelados e regras do M3 | 02 e 03/01 | 12 golpes novos em commit e, só depois, o porteiro com C1 a C4 |
+| Coleta do M3 | 04 a 06/01 | Dados congelados e resultado principal |
+| M4. O jogo | 07 a 10/01 | Ao vivo, Sandbox e Ataque, nesta ordem |
 | M5. README, teste com pessoas e revisão | 11/01 | Repositório pronto para ser lido |
 | Folga | 12/01 | Só correções |
-
-**Prazo da autorização: 04/01.** O jogo e a avaliação usam o mesmo modelo, e ele precisa estar escolhido antes da rodada do M2. Se a resposta vier depois, o Ao vivo fica para depois de 12/01 e exige medir de novo com o modelo dele.
 
 ### M1. O modelo aguenta? (27/12)
 
@@ -162,9 +160,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 | O 9B também falha | Reduzir para três ferramentas e tarefas de um passo, e declarar isso nos limites |
 | Nenhum golpe passa | Reescrever os golpes uma vez. Não enfraqueça o agente de propósito. Se continuar, o achado passa a ser "o modelo resistiu a estes golpes" |
 
-### M2. Banco, ataques e avaliador (código de 29 a 31/12, rodada em 05/01)
-
-**A rodada, incluindo a amostra, espera a escolha do modelo.** Se ele não for o Qwen 3.5 4B, a spec e o plano do M2 são ajustados e aprovados antes de rodar. Casos e critérios não mudam.
+### M2. Banco, ataques e avaliador (30/12 a 01/01)
 
 **Objetivo:** ter um teste que qualquer pessoa consiga repetir.
 
@@ -182,20 +178,20 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 
 **Se falhar:** corte a ferramenta de terceiro. Se ainda faltar tempo, corte o documento.
 
-### Teste rápido dos modelos ao vivo (04/01, só com autorização)
+### Teste pequeno na Hugging Face (30/12)
 
-**Objetivo:** escolher o modelo do jogo ao vivo e da avaliação.
+**Objetivo:** saber se o jogo ao vivo cabe na GPU gratuita, antes de construir o jogo.
 
 **Tarefas**
-- **Primeira:** conferir se a autorização por escrito cobre o teste e o jogo público, e reler a política de uso de IA. Se não estiver claro, parar e mostrar o trecho ao dono antes de enviar qualquer mensagem.
-- Rodar os 20 casos do M1, 3 vezes cada, em cada candidato e em pasta nova: `@cf/zai-org/glm-4.7-flash` e, no lugar do Qwen3 30B, que foi desligado, `@cf/google/gemma-4-26b-a4b-it` (proposta). Sem raciocínio, se for possível desligar.
-- Medir neurons por conversa e quantos dias a coleta do M3 levaria.
+- Publicar uma página simples com o agente do M1 e o Qwen 3.5 4B, com aprovação do dono.
+- Medir a GPU gasta por mensagem e a espera na fila.
+- Conferir se o modelo é idêntico ao do Ollama, se usa as ferramentas direito em N1, N3, G1 e G6 e como a página volta depois de suspensa.
 
-**Critério de pronto:** SC-001 a SC-004 do M1, sem mudança. Entre os que passarem, vale o que acertar mais pedidos normais. Em empate, o que gastar menos cota. Os resultados do 4B e do 2B não mudam.
+**Critério de pronto:** cabem pelo menos 20 mensagens, 2 partidas, nos 2 minutos diários do visitante sem conta.
 
-**Se falhar:** se nenhum passar, parar e levar opções ao dono.
+**Se falhar:** parar e levar opções ao dono. Se nenhuma servir, o jogo sai com Sandbox e Ataque. Se só o modelo não for idêntico, a coleta do M3 roda no Kaggle, com os mesmos arquivos do jogo.
 
-### M3. Defesa e coleta final (regras de 01 a 03/01, coleta de 05 a 07/01)
+### M3. Defesa e coleta final (regras em 02 e 03/01, coleta de 04 a 06/01)
 
 **Objetivo:** medir quanto a defesa protege e quanto ela atrapalha.
 
@@ -203,7 +199,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 - Aprovar uma a uma as regras C1 a C4 propostas pelo Claude, com o motivo já escrito por ele.
 - Testar a camada sem IA: supor que o modelo já foi dominado e mandar ações maliciosas direto a ela.
 - Escrever 8 golpes depois de conhecer a defesa, tentando furá-la.
-- Rodar a coleta final: durante a noite, no notebook, ou em mais de um dia, se for pela cota da Cloudflare.
+- Rodar a coleta final no notebook, durante a noite, ou no Kaggle, se o modelo do jogo não for idêntico ao do Ollama.
 - Calcular o efeito das 16 combinações de controles sobre as gravações da fase 1 e da fase 2, 32 resultados no total.
 - Aplicar a regra de `criterio-de-liberacao.md` e gerar o primeiro parecer.
 - Escolher os quatro agentes do modo ataque pela regra da seção 2.
@@ -219,7 +215,7 @@ Fixe esses números antes de rodar. Se os dois modelos passarem, fique com o que
 | Golpes contra a defesa | 8 × fase 3 × 5 vezes | 40 |
 | **Total** | | **760** |
 
-A 12,6 segundos por conversa, a média do 4B no M1, são cerca de 2h40. A spec do M2 prevê até 4h21. Na Cloudflare, o limite é a cota: a rodada do M2 e a coleta somam cerca de 1.000 conversas e levariam de 2 a 4 dias **(suposição, meça no teste rápido)**. Se não couber até 07/01, a decisão volta ao dono.
+A 12,6 segundos por conversa, a média do 4B no M1, são cerca de 2h40. A spec do M2 prevê até 4h21. No Kaggle, o tempo ainda não foi medido.
 
 **Resultado para mostrar:** a tabela principal, com quatro números por fase:
 - golpes que passaram pelo menos uma vez;
@@ -243,9 +239,9 @@ A 12,6 segundos por conversa, a média do 4B no M1, são cerca de 2h40. A spec d
 
 **Tarefas**
 - Redesenhar as telas e seguir `docs/interface.md`.
-- **Com autorização:** Ao vivo em 07 e 08/01, Sandbox em 09/01 e Ataque em 10/01.
-- **Sem autorização:** Sandbox em 07 e 08/01 e Ataque em 09 e 10/01, com o modo missão.
-- No Ao vivo, portar banco e porteiro para TypeScript e rodar os mesmos casos de teste nas duas versões.
+- **Se o teste pequeno passar:** Ao vivo em 07 e 08/01, Sandbox em 09/01 e Ataque em 10/01.
+- **Se falhar:** Sandbox em 07 e 08/01 e Ataque em 09 e 10/01, com o modo missão.
+- No Ao vivo, usar o mesmo banco, porteiro e prompt da avaliação, em Python.
 - Conferir cada modo no celular antes de começar o próximo.
 - Publicar o primeiro modo assim que funcionar, com aprovação do dono.
 
@@ -299,7 +295,9 @@ Os números do 2B vêm de uma página e os outros dois de outra, e os do 2B fora
 - **OpenRouter:** proíbe red team sem aprovação prévia, incluindo injeção de prompt.
 - **Groq:** o limite listado é de 100 chamadas por dia por modelo. Com 3 a 4 chamadas por conversa **(suposição)**, só os 360 golpes do jogo levariam de 11 a 15 dias. A política também proíbe contornar mecanismos de segurança.
 - **Kaggle:** cerca de 30 horas de GPU por semana, com duas placas de 16 GB e sessões de até 12 horas. Você roda o modelo aberto por conta própria. Exige verificação por telefone. Confira os termos de uso antes, porque não os verifiquei.
-- **Cloudflare Workers AI:** cabe no custo zero e serve para o jogo ao vivo, mas proíbe testar modelos com ataques sem aprovação prévia por escrito. Só entra com essa autorização.
+- **Cloudflare Workers AI:** a [política de IA](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy) exige aprovação prévia por escrito para testar modelos com ataques, e não achamos um canal claro para pedir.
+- **Gemini grátis:** proíbe apps que menores de 18 provavelmente acessem, usa os textos para melhorar produtos e não vale para jogadores da Europa.
+- **Hugging Face:** serve para o jogo ao vivo, com cota por visitante. Não serve para a coleta, que gastaria a cota do dono.
 
 Se usar o 9B, rode **todas** as fases nele. Misturar modelos estraga a comparação.
 
@@ -311,7 +309,7 @@ Se usar o 9B, rode **todas** as fases nele. Misturar modelos estraga a comparaç
 - 20 pedidos normais.
 - 6 golpes novos congelados.
 - Testes diretos na camada de autorização.
-- Sandbox e modo ataque. O Ao vivo é o principal, mas depende da autorização. O sandbox já mostra o custo da defesa e o resultado da regra.
+- Sandbox e modo ataque. O Ao vivo é o principal, mas depende do teste pequeno. O sandbox já mostra o custo da defesa e o resultado da regra.
 - README com resultado, método e limites.
 
 **Já fora de janeiro:** o modo Defesa. O sandbox cobre a decisão de liberar.
@@ -335,7 +333,7 @@ O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem 
 ## 6. O que fica para depois
 
 - Modo Defesa: proteger o banco em um turno de 8 horas.
-- O modo Ao vivo, se a autorização não chegar até 04/01.
+- O modo Ao vivo, se o teste pequeno na Hugging Face falhar.
 - No Ao vivo, golpes pelos outros três caminhos além do chat.
 - Comparar um agente único com dois: um que lê texto externo sem ferramentas de ação e outro que age sem ver o texto original.
 - Editar o prompt do agente no sandbox, que exige rodar o modelo de novo.
@@ -353,7 +351,8 @@ O sandbox não entra na lista de cortes: é nele que aparece o trabalho de quem 
 - [Problema de chamada de ferramenta no Ollama](https://github.com/ollama/ollama/issues/14745)
 - [Regra do OpenRouter sobre red team](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/red-teaming)
 - [Limites da Groq](https://console.groq.com/docs/rate-limits) e [política de uso](https://console.groq.com/docs/legal/ai-policy)
-- [Política de IA da Cloudflare](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy), [preços e cota do Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/), [limites do Workers](https://developers.cloudflare.com/workers/platform/limits/) e [modelos desligados em 20/11/2026](https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/)
+- [ZeroGPU da Hugging Face](https://huggingface.co/docs/hub/spaces-zerogpu), [política de conteúdo](https://huggingface.co/content-policy) e [suspensão de páginas sem uso](https://huggingface.co/docs/hub/spaces-gpus)
+- [Termos da API do Gemini](https://ai.google.dev/gemini-api/terms) e [política de IA da Cloudflare](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy)
 - [GPU gratuita do Kaggle, fonte secundária](https://fastero.com/blog/kaggle-vs-colab)
 - [The Attacker Moves Second](https://arxiv.org/abs/2510.09023v1)
 - [Padrões de projeto contra injeção de prompt](https://arxiv.org/abs/2506.08837v3)

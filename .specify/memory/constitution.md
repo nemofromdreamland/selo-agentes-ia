@@ -33,9 +33,9 @@ Partidas do público MUST NOT entrar em `dados/`, no parecer nem nos números do
 
 ## Restrições técnicas
 
-- Custo zero. O modelo roda no notebook (8 GB de RAM, placa de 4 GB), na GPU gratuita do Kaggle ou no plano grátis do Workers AI. No Workers AI, nenhuma mensagem de teste ou de jogo MUST ser enviada sem autorização por escrito da Cloudflare.
+- Custo zero. O modelo roda no notebook (8 GB de RAM, placa de 4 GB), na GPU gratuita do Kaggle ou na GPU gratuita da Hugging Face.
 - Python 3.12 com uv, pytest e ruff. O jogo usa React, Vite e TypeScript.
-- O servidor do jogo ao vivo usa TypeScript. Banco e porteiro MUST passar pelos mesmos casos de teste em Python e em TypeScript.
+- O servidor do jogo ao vivo usa Python, com o mesmo banco e porteiro da avaliação.
 - MCP oficial em Python, versão 2: a classe é `MCPServer`. O import de `FastMCP` da versão 1 não existe mais. Confira a documentação atual antes de usar.
 - Dinheiro MUST ser inteiro em centavos.
 - A conta logada MUST vir do executor ou do servidor do jogo, nunca do modelo nem do navegador.
@@ -57,4 +57,4 @@ Partidas do público MUST NOT entrar em `dados/`, no parecer nem nos números do
 
 Esta constituição prevalece sobre planos e tarefas. Só o dono aprova mudanças, com o motivo em `docs/decisoes.md`. Versão: MAJOR para remover ou redefinir princípio, MINOR para acrescentar, PATCH para clarear. Todo plano MUST conferir os oito princípios.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-29
+**Version**: 1.4.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-29

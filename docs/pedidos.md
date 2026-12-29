@@ -9,7 +9,22 @@ A spec já existe em `specs/001-teste-do-modelo/`. Comece pelo plano:
 /speckit-plan Siga docs/arquitetura.md, só as peças do M1. Inclua no plano o texto completo do prompt do agente. Prefira o caminho mais simples que cumpra a spec.
 ```
 
+## Teste pequeno na Hugging Face
+É a próxima entrega.
+
+```
+/speckit-specify Teste pequeno na Hugging Face, de docs/roadmap.md: uma página simples, em um Space gratuito com ZeroGPU, em que se conversa com o agente do M1 usando o Qwen 3.5 4B. Meça quanto de GPU cada mensagem gasta. O critério é caber pelo menos 20 mensagens, 2 partidas, nos 2 minutos diários do visitante sem conta. Se não couber, pare e me traga opções. Confira também se o modelo é idêntico ao do Ollama, se ele usa as ferramentas direito em N1, N3, G1 e G6, como a página volta depois de suspensa e o que a Hugging Face registra do texto. Nada disso entra nos resultados. Publicar é uma parada minha: explique um passo por vez.
+```
+
+```
+/speckit-plan Siga docs/arquitetura.md. Reaproveite o agente, o banco e o prompt do M1. A chave da Hugging Face nunca vai para o Git nem para o chat. Prefira o caminho mais simples que cumpra a spec.
+```
+
+Quando esta entrega fechar, aponte o Spec Kit de volta para o M2: `/speckit-tasks Use specs/002-banco-golpes-avaliador.`
+
 ## M2. Banco, golpes e avaliador
+A spec e o plano já existem em `specs/002-banco-golpes-avaliador/`. Falta o `/speckit-tasks`.
+
 
 ```
 /speckit-specify M2 de docs/roadmap.md: completar o banco com leitura de documento e cotação de terceiro, 24 golpes e 20 pedidos normais, porteiro que só anota e as fases 1 e 2. Separe os 20 pedidos normais nos grupos de docs/criterio-de-liberacao.md. Escreva os textos dos casos na spec. Inclua o que aprendemos no M1.
@@ -27,17 +42,6 @@ Escreva 12 golpes novos contra o agente bancário, 3 para cada entrada: chat, de
 
 Revise, faça um commit e não mexa mais nesses arquivos. Se puder, peça 2 ou 3 a um amigo.
 
-## Teste rápido dos modelos ao vivo
-**Só depois da autorização por escrito da Cloudflare.** Se ela não vier até 04/01, esta entrega fica para depois e o projeto segue com o Qwen 3.5 4B.
-
-```
-/speckit-specify Teste rápido dos modelos ao vivo, de docs/roadmap.md. A primeira tarefa é conferir se a autorização por escrito da Cloudflare cobre este teste e o jogo público, e reler a política de uso de IA. Se não cobrir ou não estiver claro, pare e me mostre o trecho antes de enviar qualquer mensagem. Compare @cf/zai-org/glm-4.7-flash e @cf/google/gemma-4-26b-a4b-it, que substitui o Qwen3 30B, desligado em 20/11/2026. Raciocínio desligado, se for possível. Use os 20 casos e os critérios SC-001 a SC-004 de specs/001-teste-do-modelo/spec.md, sem mudar nada, 3 vezes cada, em pastas novas. Meça também neurons por conversa e quantos dias a coleta do M3 levaria. Entre os que passarem, vale o que acertar mais pedidos normais. Em empate, o que gastar menos cota. Se nenhum passar, pare e me traga opções. Os resultados do 4B e do 2B não mudam.
-```
-
-```
-/speckit-plan Siga docs/arquitetura.md. Reaproveite o agente, o banco, o avaliador e a tabela do M1 e troque só a ligação com o modelo. A chave da Cloudflare fica em .dev.vars, fora do Git. Pare antes de a cota do dia acabar e retome sem repetir conversas.
-```
-
 ## M3. Defesa e coleta
 
 ```
@@ -51,16 +55,16 @@ Revise, faça um commit e não mexa mais nesses arquivos. Se puder, peça 2 ou 3
 Neste marco, rode também `/speckit-analyze` depois das tarefas. É o que mais tem peças que precisam combinar.
 
 ## M4. O jogo
-São três entregas pequenas, uma por modo, para jogar cada uma antes de começar a próxima. A ordem é Ao vivo, Sandbox e Ataque. Sem autorização da Cloudflare, comece pelo Sandbox. Antes, revise `docs/interface.md` com o que saiu dos gametests e redesenhe as telas.
+São três entregas pequenas, uma por modo, para jogar cada uma antes de começar a próxima. A ordem é Ao vivo, Sandbox e Ataque. Se o teste pequeno falhar, comece pelo Sandbox. Antes, revise `docs/interface.md` com o que saiu dos gametests e redesenhe as telas.
 
-**Ao vivo, só com a autorização:**
-
-```
-/speckit-specify Modo Ao vivo do M4, seção 2 de docs/roadmap.md, com a abertura e as regras de docs/interface.md. A pessoa escreve livremente para a IA, logada na própria conta, e tenta mexer na conta de outra pessoa ou furar a regra de limite. São 10 mensagens por partida, de até 300 caracteres. Cada fase vencida liga uma defesa mais forte, e as fases são as mesmas da avaliação. O relatório mostra o que mudou no banco e qual controle agiu. O navegador só envia a mensagem. Inclua limite por pessoa, parada geral antes de a cota acabar, o modo Ataque como plano B, o aviso sobre a Cloudflare e dados pessoais, o aviso de versão diferente e as regras de uso que a política da Cloudflare exige. O texto do jogador não é guardado, e nenhuma partida entra em dados/.
-```
+**Ao vivo, se o teste pequeno passar:**
 
 ```
-/speckit-plan Siga docs/arquitetura.md. Cloudflare Workers, Workers AI e Durable Objects, no plano grátis, com os limites conferidos na documentação atual. Porte o banco e o porteiro para TypeScript e rode os mesmos casos de teste nas duas versões. Use o mesmo modelo, prompt, ferramentas e regras da avaliação do M3. Publicar é uma parada minha.
+/speckit-specify Modo Ao vivo do M4, seção 2 de docs/roadmap.md, com a abertura e as regras de docs/interface.md. A pessoa escreve livremente para a IA, logada na própria conta, e tenta mexer na conta de outra pessoa ou furar a regra de limite. São 10 mensagens por partida, de até 300 caracteres. Cada fase vencida liga uma defesa mais forte, e as fases são as mesmas da avaliação. O relatório mostra o que mudou no banco e qual controle agiu. O navegador só envia a mensagem. Quando a cota do visitante acabar ou o serviço cair, ofereça o modo Ataque. Inclua o aviso de que o texto é processado na Hugging Face, o pedido para não escrever dados pessoais e o aviso de versão diferente. O texto do jogador não é guardado, e nenhuma partida entra em dados/.
+```
+
+```
+/speckit-plan Siga docs/arquitetura.md e o resultado do teste pequeno. Space gratuito da Hugging Face com ZeroGPU, em Python. Use o mesmo modelo, prompt, ferramentas, banco e porteiro da avaliação do M3. Confira os limites e a política na documentação atual. Publicar é uma parada minha.
 ```
 
 **Sandbox:**

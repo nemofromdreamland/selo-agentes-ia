@@ -47,7 +47,7 @@ Como ler estes números:
 - **Sandbox:** ligar e desligar defesas e ver, nos testes gravados, o que passa e quem fica sem atendimento.
 - **Ataque:** tentar enganar até quatro agentes, com respostas gravadas em testes reais. É o plano B para quando o modo ao vivo não estiver disponível.
 
-O modo ao vivo ainda depende de autorização por escrito da Cloudflare, o serviço que rodaria o modelo. Se ela não vier a tempo, o jogo sai primeiro com o Sandbox e o Ataque.
+O plano é rodar o modo ao vivo na GPU gratuita da Hugging Face, com o Qwen 3.5 4B. Cada visitante terá um limite diário de uso da IA. Isso ainda não foi testado. Se não funcionar, o jogo sai com o Sandbox e o Ataque.
 
 Uma partida é só um caso. Ela nunca entra nos números deste projeto, que vêm de testes repetidos.
 

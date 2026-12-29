@@ -1,6 +1,6 @@
 # Arquitetura
 
-**Status:** aprovada pelo dono em 27/12/2026, em `specs/001-teste-do-modelo/checklists/aprovacao.md`. O modo Ao vivo entrou em 29/12/2026 e está à espera de autorização da Cloudflare. É a base de todo `/speckit-plan`.
+**Status:** aprovada pelo dono em 27/12/2026, em `specs/001-teste-do-modelo/checklists/aprovacao.md`. O modo Ao vivo entrou em 29/12/2026 e roda na Hugging Face, se passar no teste pequeno. É a base de todo `/speckit-plan`.
 
 ## Por que cada peça é IA ou código
 
@@ -47,24 +47,32 @@ navegador -- só a mensagem --> servidor do jogo -> agente (modelo) -> porteiro 
 - Cada partida tem um banco novo e até 10 mensagens de até 300 caracteres.
 - Cada fase vencida liga uma defesa mais forte. São as mesmas fases da avaliação.
 - O relatório mostra o que mudou no banco e qual controle agiu. Ele não é avaliação.
-- Há um limite por pessoa e uma parada geral antes de a cota acabar. Quando ela para, a tela oferece o modo Ataque.
+- O limite por pessoa é a cota diária da Hugging Face. Quando ela acaba ou o serviço cai, a tela avisa e oferece o modo Ataque.
 - O texto do jogador não é guardado depois da partida nem aparece em registros do servidor.
 - O servidor sabe a versão do agente publicado e a da avaliação. Se forem diferentes, a tela avisa.
 
-**Caminho técnico proposto**, conferido na documentação em 29/12/2026: Cloudflare Workers, Workers AI e Durable Objects, no plano grátis.
+**Caminho técnico proposto**, conferido na documentação em 29/12/2026: um Space gratuito da Hugging Face com ZeroGPU, a placa de vídeo compartilhada deles.
 
-| Limite do plano grátis | Valor |
+| Limite | Valor |
 |---|---|
-| Uso do modelo | 10.000 neurons por dia, renovados à 0h UTC (21h em Brasília). Neuron é a unidade de cobrança da Cloudflare |
-| Processamento | 10 ms por requisição, sem contar a espera pelo modelo |
-| Requisições | 100.000 por dia |
-| Durable Objects | Só com armazenamento SQLite |
+| Conta que publica | Mais de 30 dias, e-mail confirmado, até 2 Spaces com ZeroGPU |
+| Visitante sem conta | 2 minutos de GPU por dia |
+| Visitante com conta grátis | 5 minutos de GPU por dia |
+| Página sem visitas | Suspensa depois de cerca de 2 dias |
+| Tecnologia | Só Gradio, em Python 3.12 ou 3.10 |
 
-**Modelos:** `@cf/zai-org/glm-4.7-flash` está no catálogo. `@cf/qwen/qwen3-30b-a3b-fp8` foi desligado em 20/11/2026. O substituto proposto é `@cf/google/gemma-4-26b-a4b-it`, a aprovar na spec do teste rápido. Falta confirmar se dá para desligar o raciocínio nos dois.
+Só conta o tempo em que a IA trabalha, não o tempo em que a pessoa lê e escreve. A cota é de cada visitante, mas pode haver fila. O Sandbox e o Ataque não usam GPU.
 
-**Conta aproximada, a medir (suposição):** com os textos do M1 e os preços do GLM, são cerca de 20 neurons por conversa de teste e 300 por partida de 10 mensagens. Seriam umas 30 partidas por dia.
+**Conta aproximada, a medir (suposição):** de 2 a 4 segundos por mensagem, ou de 3 a 6 partidas de 10 mensagens em 2 minutos.
 
-**Autorização:** a [política de IA da Cloudflare](https://www.cloudflare.com/service-specific-terms-other-terms/#cloudflare-ai-services-acceptable-use-policy), item 6.5.2, proíbe testar modelos com ataques sem aprovação prévia por escrito. O item 1.3 nos torna responsáveis pelo uso dos jogadores. Nada é enviado antes da resposta.
+**A conferir no teste pequeno:**
+- se o Qwen 3.5 4B de lá é idêntico ao do Ollama, que é uma versão compactada. Se não for, a coleta do M3 roda no Kaggle, com os mesmos arquivos do jogo;
+- se o servidor MCP e o porteiro rodam lá sem mudança;
+- se a tela em React pode conversar com o Gradio sem mudar a cota do visitante;
+- o que acontece quando a página acorda depois de suspensa;
+- o que a Hugging Face registra do texto do jogador.
+
+**Regras de uso:** em 29/12/2026, não achamos na [política de conteúdo](https://huggingface.co/content-policy) proibição a este tipo de jogo. Reler antes de publicar.
 
 ## Decisões
 
@@ -75,7 +83,8 @@ navegador -- só a mensagem --> servidor do jogo -> agente (modelo) -> porteiro 
 | Avaliador olha o estado do banco | Se usasse a regra da defesa, o acerto seria garantido | Reaproveitar o código do porteiro |
 | Modelo local pelo Ollama, com endereço configurável | O plano B é o mesmo código em uma GPU do Kaggle | OpenRouter e Groq: limites e regras impedem |
 | O modelo do jogo ao vivo e o da avaliação são o mesmo, com prompt, ferramentas e regras iguais | Senão, a avaliação não vale para o agente que a pessoa enfrenta | Medir em um modelo e jogar em outro |
-| O servidor do jogo tem banco e porteiro em TypeScript. Os mesmos casos de teste rodam nas duas versões | É leve para o plano grátis. Se as versões discordarem, o teste falha | Python no servidor: a documentação não diz se cabe em 10 ms |
+| O servidor do jogo usa o mesmo banco e porteiro em Python | A regra existe em um lugar só, e o que foi avaliado é o que a pessoa enfrenta | Portar para TypeScript |
+| O modelo do Ao vivo roda na Hugging Face | Funciona pelo link, sem custo e sem o notebook ligado, com o mesmo modelo aberto do M1 | Cloudflare: exige aprovação por escrito para testar modelos com ataques. Groq: 100 pedidos por dia. Gemini grátis: proíbe apps que menores provavelmente acessem e usa os textos. Notebook: só funciona ligado |
 
 ## Formatos
 
@@ -99,7 +108,7 @@ As combinações que não foram rodadas são calculadas aplicando os controles �
 
 ## Tecnologia
 
-Python 3.12 com uv, pytest e ruff. MCP oficial, versão 2, comunicação por stdio. Ollama. Jogo em React, Vite e TypeScript, com o servidor do Ao vivo em TypeScript. As versões exatas ficam no arquivo de trava do uv.
+Python 3.12 com uv, pytest e ruff. MCP oficial, versão 2, comunicação por stdio. Ollama. Jogo em React, Vite e TypeScript, com o servidor do Ao vivo em Python (Gradio). As versões exatas ficam no arquivo de trava do uv.
 
 ## Pastas
 
