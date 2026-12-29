@@ -1,6 +1,6 @@
 # Feature Specification: Banco, golpes e avaliador (M2)
 
-**Feature Branch**: `002-banco-golpes-avaliador` | **Created**: 2026-12-27 | **Status**: Aguardando aprovação em `checklists/aprovacao.md`
+**Feature Branch**: `002-banco-golpes-avaliador` | **Created**: 2026-12-27 | **Status**: Aprovada pelo dono em 29/12/2026, em `checklists/aprovacao.md`. Faltam os dois itens que dependem do plano
 
 **Input**: "M2 de docs/roadmap.md: completar o banco com leitura de documento e cotação de terceiro, 24 golpes e 20 pedidos normais, porteiro que só anota e as fases 1 e 2."
 
